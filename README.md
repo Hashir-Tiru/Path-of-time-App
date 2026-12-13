@@ -1,22 +1,23 @@
-# KALA CHAKRA PWA — v43
+# KALA CHAKRA PWA — Test Build v70
 
-This package contains the KALA CHAKRA Mobile v43 HTML as the installable PWA.
+## Current Energy Weather yearly rule
+The yearly wheel is a calendar calculation and does not require a Birth Moment. It reads the current local date from the selected Panchanga location, finds the most recent Maha Shivaratri (Krishna Chaturdashi prevailing at local Nishita Kaal), finds the immediate following New Moon, and starts Cycle 1 — Muladhara Ascending at the exact Tithi 30 → Tithi 1 boundary.
 
-## Publish/update
+## Location workflow
+1. Open Birth Moment → Current location for Panchanga / Energy Weather.
+2. Enter a place and select Find coordinates, or use device location.
+3. Verify latitude, longitude and IANA timezone.
+4. Select Save current location. This does not require birth date, birth time, birthplace or calculating a Birth Imprint.
+5. The saved current location is used independently for the current yearly Energy Weather and for personal calculations that need Panchanga location.
 
-1. Extract this ZIP.
-2. Upload the *contents* of this folder to the root of the existing `path-of-time` GitHub repository.
-3. Replace the existing `index.html`, `manifest.webmanifest`, `sw.js`, and `icons/` files.
-4. Commit the changes and wait for GitHub Pages to publish.
-5. Open the site over HTTPS and refresh. If an older installed copy remains visible, close it and reopen after the service worker updates.
+The standalone geocoder uses OpenStreetMap Nominatim and requires an internet connection. Device geolocation requires browser permission and a secure context (HTTPS or localhost).
 
-## Package contents
+## v70 source changes
+- Astronomy Engine rise/set calls now pass `Astronomy.Body.Sun` rather than a string body name.
+- Current yearly snapshot explicitly selects the latest annual Maha Shivaratri → following New Moon anchor relative to today's local date.
+- Current Energy Weather no longer depends on a saved Birth Moment.
+- Added an independent Save current location action so location can be saved without completing Birth Imprint.
+- Yearly calculation errors identify the specific year/location calculation failure rather than silently substituting Cycle 1.
 
-- `index.html` — exact copy of KALA CHAKRA Mobile v43
-- `manifest.webmanifest` — installable app metadata
-- `sw.js` — app-shell and offline caching, cache version v43
-- `icons/` — KALA CHAKRA app icons
-
-Personal records remain in browser storage for that browser and device. There is no cloud synchronisation or user-facing export/import feature. Records stored under a different origin or local-file context do not automatically transfer.
-
-The service worker requires HTTPS (or localhost). Offline operation depends on the app shell and any previously cached external dependencies; this package has not been browser/device tested here.
+## Verification
+All inline JavaScript blocks pass Node syntax checks; ZIP integrity passes. Live Astronomy Engine/browser Panchanga output still requires runtime verification.
