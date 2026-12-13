@@ -13,3 +13,20 @@
 5. Verify the UI reports “calculation unavailable” for an Adhika validation error, not “location required.”
 
 Static syntax and archive checks do not prove astronomical runtime correctness.
+
+
+## v71 performance and theory update
+- Extracted the original Week and KALI spiral PNGs byte-for-byte into `images/`.
+- Images now use separate files with `loading="lazy"` and `decoding="async"` so they are not embedded in the initial HTML payload.
+- Added `Mind` to the Ajna / Father row in the Seven Chakras — Twelve Temporal States table.
+- Updated service-worker cache name to `kala-chakra-pwa-v71`.
+- Personal transformation calculations and theory content otherwise remain unchanged from v70.
+
+
+## v72 location-form checks
+1. Confirm Birth Moment and Current Location are separate sections.
+2. Save a current location using a city, state and country (for example, Dubai, United Arab Emirates).
+3. Confirm the status shows the resolved city and IANA time zone; no manual coordinates or time-zone entry should be required.
+4. Confirm changing the current location updates Energy Weather but does not overwrite the stored birth date, time, birthplace or birth time zone.
+5. Test with network access because city geocoding and coordinate-based time-zone lookup use external services.
+6. Confirm offline PWA loading still works after the app shell and images have been cached.

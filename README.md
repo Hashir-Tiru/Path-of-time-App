@@ -21,3 +21,10 @@ The standalone geocoder uses OpenStreetMap Nominatim and requires an internet co
 
 ## Verification
 All inline JavaScript blocks pass Node syntax checks; ZIP integrity passes. Live Astronomy Engine/browser Panchanga output still requires runtime verification.
+
+
+## v73 changes
+- Birth Moment and Current Location are presented as separate sections with independent action buttons.
+- Current Location accepts a nearby city, state and country; coordinates and IANA time zone are resolved automatically and stored for Panchanga / Energy Weather.
+- Internal coordinate and time-zone fields are hidden from the normal interface.
+- Service-worker cache version updated to v73.
