@@ -23,8 +23,27 @@ The standalone geocoder uses OpenStreetMap Nominatim and requires an internet co
 All inline JavaScript blocks pass Node syntax checks; ZIP integrity passes. Live Astronomy Engine/browser Panchanga output still requires runtime verification.
 
 
-## v73 changes
+## v78 changes
 - Birth Moment and Current Location are presented as separate sections with independent action buttons.
 - Current Location accepts a nearby city, state and country; coordinates and IANA time zone are resolved automatically and stored for Panchanga / Energy Weather.
 - Internal coordinate and time-zone fields are hidden from the normal interface.
-- Service-worker cache version updated to v73.
+- Service-worker cache version updated to v78.
+
+## v81 changes
+- Opening the general Transformation Algorithm tab now displays the theory page immediately without reading the saved Death Moment or calculating a personal timeline.
+- The personal compression timeline is generated only when the user selects “Explore personal Transformation Algorithm →”.
+- Saving a Birth Moment or Death Moment no longer triggers the personal compression timeline as a side effect. The saved Death Moment and its separate cycle-configuration results remain intact.
+- The Explore action is registered independently at app startup, so it also works after a fresh launch when a Death Moment was saved earlier.
+- Service-worker cache version updated to v81.
+
+## v81 changes
+- Moved the “Explore personal Transformation Algorithm →” card into the saved Death Moment result, directly below the five-cycle configuration table and above the Death Moment wheel gallery.
+- Selecting Explore now opens the personal algorithm and scrolls directly to “Your personal starting point”, rather than leaving the user at the top of the theory page.
+- Added a scroll offset so the personal starting-point heading remains visible below the sticky navigation.
+- No cycle calculations or saved Birth / Death Moment data formats were changed.
+- Service-worker cache version updated to v81.
+
+## v81 verification
+- All six inline JavaScript blocks pass Node syntax checks.
+- ZIP integrity passes.
+- UI placement and scroll behaviour still require browser testing on desktop and mobile.

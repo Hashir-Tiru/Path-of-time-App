@@ -481,6 +481,17 @@ body[data-theme="kali"] #reclaimAbout .home-section[open]{
 .birth-imprint-table td strong{font-size:13px;color:#9a7437;margin-bottom:2px}
 .birth-imprint-table td span{font-size:13px;color:var(--ink);font-weight:650}
 .birth-imprint-table td small{font-size:12px;color:var(--muted);margin-top:3px}
+
+.action.is-loading{opacity:.92;cursor:wait;display:flex;align-items:center;justify-content:center;gap:10px}
+.action:disabled{opacity:.88;cursor:wait}
+.kc-spinner{width:17px;height:17px;display:inline-block;border:2.5px solid rgba(23,32,42,.28);border-top-color:#17202a;border-radius:50%;animation:kcSpin .75s linear infinite;flex:0 0 auto}
+@keyframes kcSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.kc-spinner{animation-duration:2s}}
+
+.kc-page-loading{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(4,12,20,.82);backdrop-filter:blur(3px);color:#f4efe6}
+.kc-page-loading.active{display:flex}
+.kc-page-loading-card{display:flex;align-items:center;gap:13px;padding:17px 20px;border:1px solid #496276;border-radius:14px;background:#10283b;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:14px}
+.kc-page-loading .kc-spinner{width:23px;height:23px;border-color:rgba(244,239,230,.25);border-top-color:#e8c58d}
 </style><style>
 .explore-algorithm-link{display:block;margin:18px auto 22px;max-width:360px;text-align:center}.death-wheel-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .death-wheel-item{min-width:0;background:var(--card,rgba(128,128,128,.08));border:1px solid var(--line,rgba(128,128,128,.2));border-radius:14px;padding:10px;text-align:center}
@@ -816,7 +827,11 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <meta name="apple-mobile-web-app-title" content="KALA CHAKRA">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
-<body data-theme="kala"><script>
+<body data-theme="kala">
+<div class="kc-page-loading" id="kcPageLoading" role="status" aria-live="polite" aria-hidden="true">
+ <div class="kc-page-loading-card"><span class="kc-spinner" aria-hidden="true"></span><span id="kcPageLoadingText">Loading Transformation Algorithm…</span></div>
+</div>
+<script>
 /* KALA CHAKRA shared personal-data layer.
    Keeps legacy keys intact so existing calculations and saved records remain compatible. */
 (function(){
@@ -831,6 +846,7 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
    const v=String(value);memory.set(key,v);
    try{localStorage.setItem(key,v);return true;}catch(e){return false;}
   },
+  remove(key){memory.delete(key);try{localStorage.removeItem(key);return true;}catch(e){return false;}},
   storageAvailable(){try{const k="__kc_test__";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}}
  };
  window.KCData=api;
@@ -941,7 +957,7 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
   <p>It is the six days of creation and the seventh day of rest. Six days of climbing, and on the seventh day ascending towards the summit; a leap into the sky on the seventh night, followed by a descent to the ground in one night. Six days to ascend and the seventh day to jump and descend.</p>
   <p>It is the Tower of Babel — humanity's collective attempt to reach the sky.</p>
  </div>
- <img class="week-cosmic-image" src="./images/week-cosmic.png" loading="lazy" decoding="async" alt="Six chakra-coloured steps ascending to a golden summit and a black cosmic slide descending"/>
+ <img class="week-cosmic-image" src="./images/week-cosmic-low.jpg" loading="eager" fetchpriority="high" decoding="async" alt="Six chakra-coloured steps ascending to a golden summit and a black cosmic slide descending"/>
  <div class="week-intro">
   <h3>Yoni and Linga — Context and Content</h3>
   <p>Consider the natural cycles of Time as different <strong>Yonis</strong> — contexts in which existence unfolds. The week is the main <strong>Linga</strong> — the content that penetrates these contexts, along with personal timelines, targets and cultural benchmarks.</p>
@@ -1245,11 +1261,11 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <h3>Your cycle configuration</h3>
 <p>These five cycles show the chakra configuration at the exact Death Moment. The natural cycles themselves remain unchanged.</p>
 <div id="deathCycleConfiguration"></div>
-<a href="#" class="action explore-algorithm-link" id="checkAlgorithmLink">Explore personal Transformation Algorithm →</a>
+<div id="savedDeathExplore" class="reclaim-card" hidden>
+ <p>A Death Moment is saved on this device. You can generate its personal compression timeline when you choose.</p>
+ <a href="#" class="action explore-algorithm-link" id="checkAlgorithmLink">Explore personal Transformation Algorithm →</a>
+</div>
 <div id="deathWheelGallery" class="death-wheel-gallery"></div>
-
-
-
 </div>
 </section>
 
@@ -1257,10 +1273,10 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <div class="kicker">KALI · TIME COMPRESSION</div>
 <h2 class="headline">3 · The Transformation Algorithm — Compression Through Cycles</h2>
 <p class="description">Your previous life becomes the arms of the vortex. Its lived years, experiences, identities and accumulated impressions are drawn inward, gathered and compressed through successive cycles of Time.</p>
-<figure class="algorithm-spiral-figure"><img src="./images/kali-spiral.png" loading="lazy" decoding="async" alt="Nested time cycles spiralling through the seven chakra states and converging at Bindu"></figure>
+<figure class="algorithm-spiral-figure"><img src="./images/kali-spiral-low.jpg" loading="eager" fetchpriority="high" decoding="async" alt="Nested time cycles spiralling through the seven chakra states and converging at Bindu"></figure>
 
-<p class="note" id="algorithmTheoryModeNote">The KALI compression theory below can be explored without entering a Death Moment. Your saved personal Death Moment and its individual timeline are kept separately and are shown only when available.</p>
-<div id="algorithmPersonal" class="reclaim-card" hidden>
+<p class="note" id="algorithmTheoryModeNote">The KALI compression theory below can be explored without entering a Death Moment. Your saved personal Death Moment is kept separately. The individual timeline is calculated only when you choose “Explore personal Transformation Algorithm”.</p>
+<div id="algorithmPersonal" class="reclaim-card" style="scroll-margin-top:100px" hidden>
 <h3>Your personal starting point</h3>
 <div class="algorithm-facts">
 <div><span>Birth moment</span><strong id="algorithmBirth">Complete Birth Imprint first</strong></div>
@@ -1381,7 +1397,7 @@ let lunarNodeCache=new Map();
 let cachedLunarBounds=null;
 function panchangaConfig(){
  try{
-  const saved=JSON.parse(localStorage.getItem("kalaChakraPanchangaLocation")||"null");
+  const saved=JSON.parse(KCData.get("kalaChakraPanchangaLocation")||"null");
   if(saved&&Number.isFinite(+saved.lat)&&Number.isFinite(+saved.lon)&&saved.zone&&Math.abs(+saved.lat)<=90&&Math.abs(+saved.lon)<=180)return {lat:+saved.lat,lon:+saved.lon,zone:saved.zone,label:saved.label||"Selected location"};
  }catch(e){}
  return null;
@@ -1470,8 +1486,12 @@ function yearlyAnchorForPanchangaYear(year,loc){
  if(yearlyAnchorCache.has(key))return yearlyAnchorCache.get(key);
  const maha=findMahaShivaratri(year,loc);
  if(!maha){yearlyAnchorCache.set(key,null);return null;}
- const anchor=nextNewMoon(maha.nishita);
- const record=anchor?{year,maha,anchor}:null;
+ // Reuse the exact New Moon already resolved while identifying this annual
+ // Maha Shivaratri. Re-running the solver from Nishita can introduce a
+ // second, slightly different boundary and makes the yearly interval harder
+ // to audit.
+ const anchor=maha.followingNewMoon;
+ const record=anchor&&anchor>maha.nishita?{year,maha,anchor}:null;
  yearlyAnchorCache.set(key,record);
  if(yearlyAnchorCache.size>12)yearlyAnchorCache.delete(yearlyAnchorCache.keys().next().value);
  return record;
@@ -1480,8 +1500,14 @@ function buildYearlyModel(anchorRecord,nextAnchorRecord,loc){
  if(!anchorRecord||!nextAnchorRecord||!anchorRecord.anchor||!nextAnchorRecord.anchor)return null;
  const key=[loc.lat,loc.lon,loc.zone,anchorRecord.anchor.getTime(),nextAnchorRecord.anchor.getTime()].join("|");
  if(yearlyModelCache.has(key))return yearlyModelCache.get(key);
+ const intervalDays=(nextAnchorRecord.anchor-anchorRecord.anchor)/86400000;
+ if(!(intervalDays>=330&&intervalDays<=390)){
+  throw new Error(`Annual New Moon anchors are not one lunisolar year apart (${intervalDays.toFixed(2)} days): ${istDateTime(anchorRecord.anchor)} → ${istDateTime(nextAnchorRecord.anchor)}. Historical annual-anchor selection needs review.`);
+ }
  const months=[];let cursor=new Date(anchorRecord.anchor),guard=0;
  while(cursor<nextAnchorRecord.anchor&&guard++<14){
+  // cursor is itself a New Moon boundary. nextNewMoon() is strict-after;
+  // its solver must not mistake the just-completed conjunction for a new one.
   const next=nextNewMoon(cursor);
   if(!next||next<=cursor)break;
   const finalBoundary=Math.abs(next.getTime()-nextAnchorRecord.anchor.getTime())<=120000||next>nextAnchorRecord.anchor;
@@ -1490,10 +1516,16 @@ function buildYearlyModel(anchorRecord,nextAnchorRecord,loc){
   months.push({start:new Date(cursor),end:new Date(end),adhika:isAdhikaLunarInterval(cursor,end)});
   cursor=finalBoundary?new Date(nextAnchorRecord.anchor):next;
  }
+ if(cursor.getTime()!==nextAnchorRecord.anchor.getTime()){
+  throw new Error(`Lunar-month sequence did not reach the next annual anchor. Built ${months.length} month(s); last boundary ${istDateTime(cursor)}, expected ${istDateTime(nextAnchorRecord.anchor)}.`);
+ }
  // A lunar year must contain either 12 ordinary months or 13 months with exactly one Adhika month.
  const adhikaIndexes=months.map((m,i)=>m.adhika?i:-1).filter(i=>i>=0);
  const ingressCounts=months.map(m=>countSiderealIngresses(m.start,m.end));
- if(months.length!==12&&months.length!==13)throw new Error(`Expected 12 or 13 lunar months between annual anchors; found ${months.length}.`);
+ if(months.length!==12&&months.length!==13){
+  const durations=months.map((m,i)=>`${i+1}:${((m.end-m.start)/86400000).toFixed(2)}d`).join(", ");
+  throw new Error(`Expected 12 or 13 lunar months between annual anchors; found ${months.length} across ${intervalDays.toFixed(2)} days (${istDateTime(anchorRecord.anchor)} → ${istDateTime(nextAnchorRecord.anchor)}). Detected month durations: ${durations||"none"}.`);
+ }
  const expectedAdhikaCount=months.length-12;
  if(adhikaIndexes.length!==expectedAdhikaCount){
   const detail=ingressCounts.map((n,i)=>`month ${i+1}: ${n} Sankranti`).join('; ');
@@ -2346,6 +2378,18 @@ function updateWeather(){
  renderDailyWeatherReading();
 }
 let activeLayer="nature";
+
+async function withPageLoading(message,work){
+ const overlay=document.getElementById('kcPageLoading'),label=document.getElementById('kcPageLoadingText');
+ if(label)label.textContent=message;
+ if(overlay){overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');}
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ try{return work();}
+ finally{
+  if(overlay){overlay.classList.remove('active');overlay.setAttribute('aria-hidden','true');}
+ }
+}
+
 function showApp(tab="natureAbout"){
  document.body.dataset.theme = activeLayer==="nature" ? "kala" : "kali";
  document.getElementById("mainTabs").classList.add("visible");
@@ -2364,10 +2408,8 @@ function showApp(tab="natureAbout"){
   else if(week){updateWeekWeather();}
   else{selected=weatherTab;updateWeather();}
  }
- if(tab==="algorithm"){
-  let savedDeath=null;try{savedDeath=JSON.parse(KCData.get("kalaChakraDeathMoment")||"null");}catch(e){}
-  updateAlgorithmPersonal(savedDeath);
- }
+ // The general Transformation Algorithm is theory-only. Personal timeline
+ // generation is deliberately deferred until the explicit Explore action.
 }
 document.querySelectorAll(".tab[data-layer]").forEach(b=>b.addEventListener("click",()=>{
  activeLayer=b.dataset.layer;
@@ -2375,7 +2417,11 @@ document.querySelectorAll(".tab[data-layer]").forEach(b=>b.addEventListener("cli
  const first=activeLayer==="nature"?"natureAbout":"reclaimAbout";
  showApp(first);
 }));
-document.querySelectorAll(".subtab").forEach(b=>b.addEventListener("click",()=>showApp(b.dataset.tab)));
+document.querySelectorAll(".subtab").forEach(b=>b.addEventListener("click",()=>{
+ // Opening the general algorithm page must stay immediate and must not
+ // trigger personal calculations or a loading overlay.
+ showApp(b.dataset.tab);
+}));
 document.getElementById("showLongCycleDials").addEventListener("change",e=>{
  e.target.setAttribute("aria-checked",String(e.target.checked));
  renderCombinedWeather();
@@ -2449,9 +2495,17 @@ function isAdhikaLunarInterval(start,end){
 }
 function nextNewMoon(after){
  // Find the next 0° Moon–Sun elongation crossing strictly after 'after'.
+ // If the supplied instant is already just AFTER conjunction (phase near 0°),
+ // the old wrap test (previous > 300° && current < 60°) could rediscover the
+ // same New Moon a few hours later. That produced a tiny first "month" and
+ // caused historical yearly models to report only 1 lunar month.
  const step=3*3600000;
  let lo=after.getTime();
  let previous=moonSunElongation(new Date(lo));
+ if(previous>=0&&previous<5){
+  lo+=24*3600000;
+  previous=moonSunElongation(new Date(lo));
+ }
  for(let t=lo+step;t<=after.getTime()+40*86400000;t+=step){
   const current=moonSunElongation(new Date(t));
   if(previous>300&&current<60){
@@ -2461,7 +2515,10 @@ function nextNewMoon(after){
     const phase=moonSunElongation(new Date(mid));
     if(phase>180) left=mid; else right=mid;
    }
-   return new Date((left+right)/2);
+   // left is still before conjunction (elongation near 360°); right is
+   // after conjunction (elongation near 0°). Return the post-crossing side
+   // consistently so a subsequent strict-after search can recognize it.
+   return new Date(right);
   }
   previous=current;
  }
@@ -2540,62 +2597,87 @@ function setBirthPage(which){
 }
 document.querySelectorAll('.birth-chip').forEach(b=>b.addEventListener('click',()=>setBirthPage(b.dataset.birthview)));
 let savedBirthConfiguration=null;
-async function calcBirthImprint(){
+
+async function withSubmitProgress(button,status,message,work){
+ const original=button.dataset.originalLabel||button.textContent.trim();
+ button.dataset.originalLabel=original;
+ button.disabled=true;
+ button.classList.add('is-loading');
+ button.setAttribute('aria-busy','true');
+ button.innerHTML=`<span class="kc-spinner" aria-hidden="true"></span><span>${message}</span>`;
+ if(status)status.textContent=message+' Please wait while KALA CHAKRA saves your entry and calculates the results.';
+ // Allow the browser to paint the spinner before starting the calculation.
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ try{
+  return await work();
+ }finally{
+  button.disabled=false;
+  button.classList.remove('is-loading');
+  button.removeAttribute('aria-busy');
+  button.textContent=original;
+ }
+}
+
+async function calcBirthImprintCore(){
  const dateStr=document.getElementById('birthDate').value,timeStr=document.getElementById('birthTime').value,place=document.getElementById('birthPlace').value.trim(),zone=document.getElementById('birthZone').value.trim()||Intl.DateTimeFormat().resolvedOptions().timeZone;
  const status=document.getElementById('birthStatus');
  if(!dateStr||!timeStr||!place){status.textContent='Please enter date, time and birthplace.';return;}
- if(!panchangaConfig()){localStorage.setItem('kalaChakraBirthDraft',JSON.stringify({date:dateStr,time:timeStr,place,zone}));status.textContent='Birth Moment details saved. Now enter your Current Location below; the app will complete the yearly imprint once the Panchanga location is available.';return;}
- let birth;try{birth=makeBirthDate(dateStr,timeStr,zone);new Intl.DateTimeFormat('en',{timeZone:zone}).format(birth);}catch(e){status.textContent='Please enter a valid IANA time zone, such as Asia/Kolkata or Europe/London.';return;}
+ let birth;
+ try{birth=makeBirthDate(dateStr,timeStr,zone);new Intl.DateTimeFormat('en',{timeZone:zone}).format(birth);}
+ catch(e){status.textContent='Please enter a valid IANA time zone, such as Asia/Kolkata or Europe/London.';return;}
  if(Number.isNaN(birth.getTime())||birth>new Date()){status.textContent='Please enter a valid birth date and time in the past.';return;}
- const now=new Date(),age=ageAt(birth,now),localParts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(birth),lp=Object.fromEntries(localParts.map(x=>[x.type,x.value]));
- const minutes=+lp.hour*60 + +lp.minute,dayStage=((minutes-360+1440)%1440)/120,dayIndex=Math.floor(dayStage)%12;
- const elong=moonSunElongation(birth),lunarStage=elong/30,lunarIndex=Math.floor(lunarStage)%12;
- let yearInfo;try{yearInfo=yearlyStageAt(birth);}catch(error){status.textContent=error.message;return;}const yearStage=yearInfo.stage,yearIndex=Math.floor(yearStage)%12;
- const jupCycles=age.total/12,satCycles=age.total/30,jupStage=(jupCycles%1)*12,satStage=(satCycles%1)*12;
- const dayNow=stageDescription(dayStage),monthNow=stageDescription(lunarStage),yearNow=stageDescription(yearStage);
+
+ // Save the Birth Moment before optional astronomy/Panchanga calculations.
+ const record={date:dateStr,time:timeStr,place,zone};
+ if(!KCData.set('kalaChakraBirthImprint',JSON.stringify(record))){
+  status.textContent='Birth details are valid, but this browser blocked saving. Allow On-device site data and press Enter Birth Moment again.';
+  return;
+ }
+ const age=ageAt(birth,new Date());
+ const localParts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(birth);
+ const lp=Object.fromEntries(localParts.map(x=>[x.type,x.value]));
+ const minutes=+lp.hour*60 + +lp.minute,dayStage=((minutes-360+1440)%1440)/120;
+ const elong=moonSunElongation(birth),lunarStage=elong/30;
+ let yearInfo=null,yearStage=null,yearNow=null,yearError=null;
+ try{yearInfo=yearlyStageAt(birth);yearStage=yearInfo.stage;yearNow=stageDescription(yearStage);}
+ catch(error){yearError=error.message||'Yearly Panchanga calculation is temporarily unavailable.';}
+ const dayNow=stageDescription(dayStage),monthNow=stageDescription(lunarStage);
  const localBirth=new Intl.DateTimeFormat('en-IN',{dateStyle:'long',timeStyle:'short',timeZone:zone}).format(birth);
  document.getElementById('birthSummary').innerHTML=`<div class="birth-result-title">Birth Imprint · ${place}</div><div class="birth-summary-line"><b>Birth moment:</b> ${localBirth} (${zone})</div><div class="birth-summary-line"><b>Age:</b> ${age.years} years${age.fraction?` + ${(age.fraction*12).toFixed(1)} months`:''}</div>`;
  const labels=Array.from({length:12},(_,i)=>i===6?'6 PM':i<6?`${6+i*2} ${i<3?'AM':'PM'}`:`${(6+(i-6)*2)%12||12} ${i<9?'PM':'AM'}`);
  renderBirthWheel('birthDayWheel','daily',dayStage,labels,birth);
  renderBirthWheel('birthMonthWheel','lunar',lunarStage,null,birth);
- renderBirthWheel('birthYearWheel','yearly',yearStage,Array.from({length:12},(_,i)=>`Cycle ${i+1}`),birth);
  document.getElementById('birthDayStatus').textContent=`${dayNow.name} · ${dayNow.direction} · ${lp.hour}:${lp.minute} local birth time`;
  document.getElementById('birthMonthStatus').textContent=`${monthNow.name} · ${monthNow.direction} · ${elong.toFixed(1)}° Moon–Sun elongation`;
- document.getElementById('birthYearStatus').textContent=`${yearNow.name} · ${yearNow.direction} · Cycle ${yearInfo.cycle} · Panchanga-derived annual anchor`;
  document.getElementById('birthDayText').innerHTML=`<h3>Day cycle at birth</h3><p>The birth moment falls in <strong>${dayNow.name}</strong>, in the ${dayNow.direction} movement. The daily wheel begins at 6 AM, reaches its Sahasrara point at 6 PM, then moves through Descending towards the next 6 AM.</p>`;
  document.getElementById('birthMonthText').innerHTML=`<h3>Lunar cycle at birth</h3><p>The Moon–Sun angular separation places the birth moment in <strong>${monthNow.name}</strong>, in the ${monthNow.direction} movement. The wheel records the lunar phase configuration at birth.</p>`;
- document.getElementById('birthYearText').innerHTML=`<h3>Yearly cycle at birth</h3><p>The birth moment maps to <strong>${yearNow.name}</strong>, in the ${yearNow.direction} movement, within Cycle ${yearInfo.cycle}. The yearly position uses the selected Panchanga location and the exact New Moon boundary following Maha Shivaratri.</p>`;
- const birthCycleConfiguration=[
-  ["Day",dayStage,`${timeStr} · Birth time`],
-  ["Lunar",lunarStage,`Tithi ${Math.min(30,Math.floor(elong/12)+1)}`],
-  ["Year",yearStage,`Cycle ${yearInfo.cycle}`],
-  ["Jupiter",null,"Beginning point"],
-  ["Saturn",null,"Beginning point"]
- ];
- const birthStateNames=['Muladhara','Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara','Ajna','Vishuddha','Anahata','Manipura','Swadhisthana'];
- const birthStateNext=['Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara','Ajna','Vishuddha','Anahata','Manipura','Swadhisthana','Muladhara'];
- document.getElementById('birthCycleConfiguration').innerHTML=
-  `<table class="birth-imprint-table"><thead><tr><th>Cycle</th><th>Birth imprint</th></tr></thead><tbody>`+
-  birthCycleConfiguration.map(([cycle,stage,marker])=>{
-   if(stage===null)return `<tr><th scope="row">${cycle}</th><td><strong>Turning point</strong><span>Muladhara</span><small>${marker}</small></td></tr>`;
-   const ix=Math.min(11,Math.floor(((stage%12)+12)%12));
-   const direction=ix===6?'Turning point':ix<6?'Ascending':'Descending';
-   const movement=ix===6?'Sahasrara':`${birthStateNames[ix]} to ${birthStateNext[ix]}`;
-   return `<tr><th scope="row">${cycle}</th><td><strong>${direction}</strong><span>${movement}</span><small>${marker}</small></td></tr>`;
-  }).join('')+`</tbody></table>`;
- const birthRows=[['Day',dayStage,dayNow],['Month',lunarStage,monthNow],['Year',yearStage,yearNow],['Jupiter',0,{name:'Muladhara · Beginning point'}],['Saturn',0,{name:'Muladhara · Beginning point'}]];
+ if(yearInfo){
+  renderBirthWheel('birthYearWheel','yearly',yearStage,Array.from({length:12},(_,i)=>`Cycle ${i+1}`),birth);
+  document.getElementById('birthYearStatus').textContent=`${yearNow.name} · ${yearNow.direction} · Cycle ${yearInfo.cycle} · Panchanga-derived annual anchor`;
+  document.getElementById('birthYearText').innerHTML=`<h3>Yearly cycle at birth</h3><p>The birth moment maps to <strong>${yearNow.name}</strong>, in the ${yearNow.direction} movement, within Cycle ${yearInfo.cycle}. The yearly position uses the selected Panchanga location and the exact New Moon boundary following Maha Shivaratri.</p>`;
+ }else{
+  document.getElementById('birthYearStatus').textContent='Yearly imprint pending Panchanga validation.';
+  document.getElementById('birthYearText').innerHTML=`<h3>Yearly cycle at birth</h3><p>Your Birth Moment is saved. The yearly position could not yet be calculated: <strong>${yearError}</strong> Your saved Birth Moment and Jupiter/Saturn calculations remain available.</p>`;
+ }
+ const rows=[["Day",dayStage,`${timeStr} · Birth time`],["Lunar",lunarStage,`Tithi ${Math.min(30,Math.floor(elong/12)+1)}`],["Year",yearStage,yearInfo?`Cycle ${yearInfo.cycle}`:'Pending Panchanga validation'],["Jupiter",0,"Muladhara · Beginning point"],["Saturn",0,"Muladhara · Beginning point"]];
+ const names=['Muladhara','Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara','Ajna','Vishuddha','Anahata','Manipura','Swadhisthana'];
+ const next=['Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara','Ajna','Vishuddha','Anahata','Manipura','Swadhisthana','Muladhara'];
+ document.getElementById('birthCycleConfiguration').innerHTML=`<table class="birth-imprint-table"><thead><tr><th>Cycle</th><th>Birth imprint</th></tr></thead><tbody>`+rows.map(([cycle,stage,marker])=>{
+  if(stage===null)return `<tr><th scope="row">${cycle}</th><td><strong>Pending</strong><span>Yearly anchor validation</span><small>${marker}</small></td></tr>`;
+  const ix=Math.min(11,Math.floor(((stage%12)+12)%12)),direction=ix===6?'Turning point':ix<6?'Ascending':'Descending',movement=ix===6?'Sahasrara':`${names[ix]} to ${next[ix]}`;
+  return `<tr><th scope="row">${cycle}</th><td><strong>${direction}</strong><span>${movement}</span><small>${marker}</small></td></tr>`;
+ }).join('')+`</tbody></table>`;
  savedBirthConfiguration={date:dateStr,time:timeStr,place,zone,stages:{daily:dayStage,lunar:lunarStage,yearly:yearStage},states:{daily:dayNow,lunar:monthNow,yearly:yearNow}};
- const birthChakras=['Muladhara','Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara','Ajna','Vishuddha','Anahata','Manipura','Swadhisthana'];
- const birthNext=['Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara','Ajna','Vishuddha','Anahata','Manipura','Swadhisthana','Muladhara'];
- const birthMarker=(name)=>name==='Day'?`${timeStr} · Birth time`:name==='Month'?`Tithi ${Math.min(30,Math.floor(elong/12)+1)}`:name==='Year'?`Cycle ${yearInfo.cycle}`:'Beginning point';
  document.getElementById('birthCycleDiagram').innerHTML='';
- document.getElementById('birthImprintText').innerHTML=`<h3>Five starting points, one birth imprint</h3><p>The Day, Lunar and Year rows record the natural-cycle positions at the exact moment of birth. Jupiter and Saturn are added as personal long-cycle starting points: both begin at <strong>Muladhara · Turning point</strong>, and their wheels in Energy Weather show how those cycles progress with age.</p><p><strong>The imprint is a snapshot, not a reset.</strong> The natural cycles continue independently.</p>`;
- document.getElementById('birthResults').style.display='block';setBirthPage('day');status.textContent='Birth configuration calculated. Use the three tabs to explore the natural cycles.';
- const record={date:dateStr,time:timeStr,place,zone};try{KCData.set('kalaChakraBirthImprint',JSON.stringify(record));}catch(e){}
- // Refresh the personal Transformation Algorithm immediately after saving Birth Moment.
- let savedDeath=null;try{savedDeath=JSON.parse(KCData.get('kalaChakraDeathMoment')||'null');}catch(e){}
- updateAlgorithmPersonal(savedDeath);
+ document.getElementById('birthImprintText').innerHTML=`<h3>Five starting points, one birth imprint</h3><p>The Day and Lunar rows record the natural-cycle positions at the exact moment of birth. The Year row is calculated separately using the selected Panchanga location. Jupiter and Saturn are personal long-cycle starting points: both begin at <strong>Muladhara · Turning point</strong>, and their wheels in Energy Weather show how those cycles progress with age.</p><p><strong>The imprint is a snapshot, not a reset.</strong> The natural cycles continue independently.</p>`;
+ document.getElementById('birthResults').style.display='block';setBirthPage('day');
  renderEnergyAlignment();
+ status.textContent=yearError?`Birth Moment saved successfully. Day, Lunar, Jupiter and Saturn are available. Yearly imprint needs attention: ${yearError}`:'Birth Moment saved successfully. Day, Lunar, Yearly, Jupiter and Saturn are ready.';
+}
+async function calcBirthImprint(){
+ const button=document.getElementById('saveBirth');
+ const status=document.getElementById('birthStatus');
+ return withSubmitProgress(button,status,'Saving Birth Moment…',()=>calcBirthImprintCore());
 }
 
 function currentCycleStage(key){
@@ -2615,7 +2697,7 @@ function stagePosition(stage){return ((stage%12)+12)%12/12*100}
 function renderEnergyAlignment(){
  if(!savedBirthConfiguration)return;
  const current={daily:currentCycleStage('daily'),lunar:currentCycleStage('lunar'),yearly:currentCycleStage('yearly')};
- const keys=[['daily','Daily'],['lunar','Lunar'],['yearly','Yearly']];
+ const keys=[['daily','Daily'],['lunar','Lunar'],...(Number.isFinite(savedBirthConfiguration.stages.yearly)&&Number.isFinite(current.yearly)?[['yearly','Yearly']]:[])];
  document.getElementById('alignmentEmpty').style.display='none';
  document.getElementById('alignmentResults').style.display='block';
  document.getElementById('alignBirthLabel').textContent=`${savedBirthConfiguration.place} · ${savedBirthConfiguration.date}`;
@@ -2660,13 +2742,13 @@ async function geocodePanchangaPlace(){
   new Intl.DateTimeFormat("en-US",{timeZone:zone});
   const a=result.address||{},label=[a.city||a.town||a.village||a.municipality||a.county,a.state,a.country].filter(Boolean).join(", ")||place;
   const loc={lat,lon,zone,label};
-  localStorage.setItem("kalaChakraPanchangaLocation",JSON.stringify(loc));
+  if(!KCData.set("kalaChakraPanchangaLocation",JSON.stringify(loc))) throw new Error("Browser storage is blocked. Allow On-device site data, then try again.");
   yearlyModelCache.clear();yearlyAnchorCache.clear();lunarNodeCache.clear();
   document.getElementById("panchangaLat").value=String(lat);document.getElementById("panchangaLon").value=String(lon);document.getElementById("panchangaZone").value=zone;document.getElementById("panchangaPlace").value=label;
   status.textContent=`Current location saved: ${label} · ${zone}. Coordinates were resolved automatically.`;
   renderCombinedWeather();renderDailyWeatherReading();if(selected==="yearly")updateWeather();
-  const draft=JSON.parse(localStorage.getItem("kalaChakraBirthDraft")||"null");
-  if(draft){document.getElementById("birthDate").value=draft.date||"";document.getElementById("birthTime").value=draft.time||"";document.getElementById("birthPlace").value=draft.place||"";document.getElementById("birthZone").value=draft.zone||"Asia/Kolkata";localStorage.removeItem("kalaChakraBirthDraft");await calcBirthImprint();}
+  const draft=JSON.parse(KCData.get("kalaChakraBirthDraft")||"null");
+  if(draft){document.getElementById("birthDate").value=draft.date||"";document.getElementById("birthTime").value=draft.time||"";document.getElementById("birthPlace").value=draft.place||"";document.getElementById("birthZone").value=draft.zone||"Asia/Kolkata";KCData.remove("kalaChakraBirthDraft");await calcBirthImprint();}
   return true;
  }catch(error){status.textContent=`Could not save this location: ${error.message}. Check the city, state and country, then try again.`;return false;}
 }
@@ -2885,7 +2967,10 @@ function updateAlgorithmPersonal(saved){
   "The algorithm uses the span between birth and the Death Moment as the lived arc that forms the outer arms of the vortex.";
  document.getElementById("algorithmPersonalText").textContent=message;
 }
-document.getElementById("saveDeath").addEventListener("click",()=>{
+document.getElementById("saveDeath").addEventListener("click",async()=>{
+ const saveButton=document.getElementById("saveDeath");
+ const saveStatus=document.getElementById("deathStatus");
+ await withSubmitProgress(saveButton,saveStatus,"Recording turning point…",async()=>{
  const date=document.getElementById("deathDate").value;
  const time=document.getElementById("deathTime").value||"12:00";
  const type=document.getElementById("deathType").value;
@@ -2904,9 +2989,9 @@ document.getElementById("saveDeath").addEventListener("click",()=>{
  try{KCData.set("kalaChakraDeathMoment",JSON.stringify(saved));}catch(e){}
  let yearInfo;try{yearInfo=yearlyStageAt(moment);}catch(error){status.textContent=error.message;return;}
  const readable=new Intl.DateTimeFormat(undefined,{dateStyle:"long",timeStyle:"short",timeZone:deathZone}).format(moment);
- updateAlgorithmPersonal(saved);
  const result=document.getElementById("deathResult");
  result.style.display="block";
+ document.getElementById("savedDeathExplore").hidden=false;
  const calendarAgeAtDeath=birthRecord&&birthRecord.date?calendarAgeBetween(birthRecord.date,date):null;
  const ageLine=calendarAgeAtDeath
   ? `<p><strong>Age at death moment:</strong> ${calendarAgeAtDeath.years} years, ${calendarAgeAtDeath.months} months, ${calendarAgeAtDeath.days} days</p>`
@@ -2963,11 +3048,7 @@ document.getElementById("saveDeath").addEventListener("click",()=>{
  drawWheel("deathJupiterWheel",jupiterStage/12,Array.from({length:12},(_,i)=>`Cycle ${i+1}`));
  drawWheel("deathSaturnWheel",saturnStage/12,Array.from({length:12},(_,i)=>`Cycle ${i+1}`));
  status.textContent="Your turning point is saved on this device. Your cycle configuration is displayed below.";
- document.getElementById("checkAlgorithmLink").onclick=(event)=>{
-  event.preventDefault();activeLayer="reclaiming";
-  document.querySelectorAll(".tab[data-layer]").forEach(x=>x.classList.toggle("active",x.dataset.layer==="reclaiming"));
-  showApp("algorithm");
- };
+});
 });
 try{
  const saved=JSON.parse(KCData.get("kalaChakraDeathMoment")||"null");
@@ -2976,9 +3057,34 @@ try{
   document.getElementById("deathTime").value=saved.time||"";
   document.getElementById("deathType").value=saved.type||"";
   document.getElementById("deathNote").value=saved.note||"";
-  updateAlgorithmPersonal(saved);
- }else{updateAlgorithmPersonal(null);}
-}catch(e){updateAlgorithmPersonal(null);}
+  document.getElementById("savedDeathExplore").hidden=false;
+ }
+}catch(e){ /* A missing or unreadable saved Death Moment leaves theory mode available. */ }
+
+const explorePersonalAlgorithm=document.getElementById("checkAlgorithmLink");
+if(explorePersonalAlgorithm)explorePersonalAlgorithm.addEventListener("click",async(event)=>{
+ event.preventDefault();
+ await withPageLoading("Preparing your personal Transformation Algorithm…",()=>{
+  let savedDeath=null;
+  try{savedDeath=JSON.parse(KCData.get("kalaChakraDeathMoment")||"null");}catch(e){}
+  if(!savedDeath||!savedDeath.date){
+   const status=document.getElementById("deathStatus");
+   if(status)status.textContent="Record a Death Moment first, then explore your personal Transformation Algorithm.";
+   activeLayer="reclaiming";
+   document.querySelectorAll(".tab[data-layer]").forEach(x=>x.classList.toggle("active",x.dataset.layer==="reclaiming"));
+   showApp("death");
+   return;
+  }
+  activeLayer="reclaiming";
+  document.querySelectorAll(".tab[data-layer]").forEach(x=>x.classList.toggle("active",x.dataset.layer==="reclaiming"));
+  showApp("algorithm");
+  updateAlgorithmPersonal(savedDeath);
+  const personalPanel=document.getElementById("algorithmPersonal");
+  if(personalPanel){
+   requestAnimationFrame(()=>requestAnimationFrame(()=>personalPanel.scrollIntoView({behavior:"smooth",block:"start"})));
+  }
+ });
+});
 
 </script><script>showApp("natureAbout");</script>
 <script>

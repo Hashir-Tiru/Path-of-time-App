@@ -30,3 +30,49 @@ Static syntax and archive checks do not prove astronomical runtime correctness.
 4. Confirm changing the current location updates Energy Weather but does not overwrite the stored birth date, time, birthplace or birth time zone.
 5. Test with network access because city geocoding and coordinate-based time-zone lookup use external services.
 6. Confirm offline PWA loading still works after the app shell and images have been cached.
+
+
+## v78 regression checks
+- Birth Moment persists before optional yearly Panchanga validation.
+- Day and lunar birth imprint render if yearly anchor validation fails.
+- Jupiter and Saturn read the saved Birth Moment independently of yearly validation.
+- Current Location uses the guarded shared storage adapter.
+- Existing Death Moment storage key and personal compression logic are preserved.
+
+## v78 integral regression checks
+- Annual anchor records reuse the exact following New Moon found from the Maha Shivaratri candidate.
+- New-Moon search does not rediscover the conjunction when called from an instant immediately after the boundary.
+- Annual anchor interval is checked for a plausible lunisolar-year duration before month iteration.
+- Month iteration must reach the exact next annual anchor; diagnostics report dates and durations on failure.
+- Twelve/13-month and Adhika Masa validation remains in place.
+- Current Energy Weather still uses the same yearly snapshot/model path.
+- Birth Moment persistence, Current Location persistence, Jupiter/Saturn age progression, KALI theory, Death Moment and PWA assets remain unchanged.
+
+## v78 loading-feedback checks
+- Birth Moment submit shows a rotating indicator and disables duplicate submissions while saving/calculating.
+- Birth Moment button returns to its original label after success, validation failure, or calculation error.
+- Death Moment submit shows a rotating indicator and disables duplicate submissions during processing.
+- Death Moment button returns to its original label after success or any early validation/calculation return.
+- Loading UI yields two animation frames before synchronous calculation so the spinner can render.
+- Existing save keys, calculation functions, result rendering and other app flows are unchanged.
+
+## v78 fix
+- Restored the shared withSubmitProgress helper required by both Birth Moment and Death Moment handlers.
+- Confirmed the helper is defined before either submit flow invokes it.
+
+## v78 image and page-loading checks
+- Week page uses optimized low-resolution image asset.
+- Transformation Algorithm uses optimized low-resolution spiral image asset.
+- Explore personal Transformation Algorithm link shows a page-level loading overlay before rendering.
+- Transformation Algorithm tab shows a page-level loading overlay before rendering.
+- Existing Birth/Death Moment submit spinner helper remains present.
+- Original full-resolution PNG assets remain in the package as source-preservation copies.
+
+## v81 targeted regression checks
+1. Open the Transformation Algorithm tab with no Death Moment saved: the general theory and spiral image should appear without a loading overlay.
+2. Save a Death Moment, then return to the general Transformation Algorithm tab: it should still open immediately and should not display or calculate the personal timeline.
+3. Select “Explore personal Transformation Algorithm →”: the loading overlay should appear, the personal starting-point panel should populate, and the compression tables/date ranges should be generated.
+4. Reload the app with a Death Moment already saved: opening the general tab must remain immediate; the Explore action must still load the personal timeline.
+5. Save or update a Birth Moment: it must not automatically trigger personal compression calculations.
+6. Confirm the saved Death Moment remains present in the Death Moment form and that its separate cycle-configuration display is unchanged.
+7. Confirm daily, lunar, yearly, Jupiter, Saturn, Week, Energy Alignment, and the general KALI theory content remain unchanged.
