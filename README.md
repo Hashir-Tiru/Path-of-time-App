@@ -1,4 +1,4 @@
-# KALA CHAKRA PWA — Test Build v70
+# KĀLA CHAKRA PWA — Test Build v70
 
 ## Current Energy Weather yearly rule
 The yearly wheel is a calendar calculation and does not require a Birth Moment. It reads the current local date from the selected Panchanga location, finds the most recent Maha Shivaratri (Krishna Chaturdashi prevailing at local Nishita Kaal), finds the immediate following New Moon, and starts Cycle 1 — Muladhara Ascending at the exact Tithi 30 → Tithi 1 boundary.

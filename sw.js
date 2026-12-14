@@ -1,4 +1,4 @@
-const CACHE_NAME = "kala-chakra-pwa-v80";
+const CACHE_NAME = "kala-chakra-pwa-v82";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./images/week-cosmic-low.jpg", "./images/kali-spiral-low.jpg"];
 const ASTRONOMY_ENGINE = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js";
 

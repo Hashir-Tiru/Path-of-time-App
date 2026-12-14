@@ -1,4 +1,4 @@
-# KALA CHAKRA v66 — Repair notes
+# KĀLA CHAKRA v66 — Repair notes
 
 ## Corrections in this build
 - Fixed solar-event selection: sunrise searches forward from local midnight; sunset searches forward from local noon. The previous v65 implementation searched forward from midnight for both, so it returned sunrise for both requests and produced an invalid Nishita midpoint.
@@ -16,7 +16,7 @@ Static syntax and archive checks do not prove astronomical runtime correctness.
 
 
 ## v71 performance and theory update
-- Extracted the original Week and KALI spiral PNGs byte-for-byte into `images/`.
+- Extracted the original Week and KĀLI spiral PNGs byte-for-byte into `images/`.
 - Images now use separate files with `loading="lazy"` and `decoding="async"` so they are not embedded in the initial HTML payload.
 - Added `Mind` to the Ajna / Father row in the Seven Chakras — Twelve Temporal States table.
 - Updated service-worker cache name to `kala-chakra-pwa-v71`.
@@ -46,7 +46,7 @@ Static syntax and archive checks do not prove astronomical runtime correctness.
 - Month iteration must reach the exact next annual anchor; diagnostics report dates and durations on failure.
 - Twelve/13-month and Adhika Masa validation remains in place.
 - Current Energy Weather still uses the same yearly snapshot/model path.
-- Birth Moment persistence, Current Location persistence, Jupiter/Saturn age progression, KALI theory, Death Moment and PWA assets remain unchanged.
+- Birth Moment persistence, Current Location persistence, Jupiter/Saturn age progression, KĀLI theory, Death Moment and PWA assets remain unchanged.
 
 ## v78 loading-feedback checks
 - Birth Moment submit shows a rotating indicator and disables duplicate submissions while saving/calculating.
@@ -75,4 +75,4 @@ Static syntax and archive checks do not prove astronomical runtime correctness.
 4. Reload the app with a Death Moment already saved: opening the general tab must remain immediate; the Explore action must still load the personal timeline.
 5. Save or update a Birth Moment: it must not automatically trigger personal compression calculations.
 6. Confirm the saved Death Moment remains present in the Death Moment form and that its separate cycle-configuration display is unchanged.
-7. Confirm daily, lunar, yearly, Jupiter, Saturn, Week, Energy Alignment, and the general KALI theory content remain unchanged.
+7. Confirm daily, lunar, yearly, Jupiter, Saturn, Week, Energy Alignment, and the general KĀLI theory content remain unchanged.
