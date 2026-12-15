@@ -112,7 +112,7 @@ label{display:block;color:#bdcbd5;font-size:12px;margin:10px 0 5px}input,select{
 .reclaim-card p{font-size:13px;line-height:1.65;color:#c3ccd6}
 .death-form label{display:block;margin:12px 0 5px;color:#d7e1e8;font-size:12px}
 .death-form input,.death-form select,.death-form textarea{width:100%;background:#091a29;border:1px solid #35536b;border-radius:9px;color:#f4f6f8;padding:11px;font:inherit}
-.death-form textarea{min-height:76px;resize:vertical}.date-picker-fallback[hidden]{display:none!important}.date-picker-fallback{display:inline-block;margin:5px 0 2px;padding:6px 10px;border:1px solid #60758a;border-radius:7px;background:transparent;color:inherit;font-size:11px;cursor:pointer}.date-entry-help{display:block}
+.death-form textarea{min-height:76px;resize:vertical}.date-picker-fallback[hidden]{display:inline-block!important}.date-picker-fallback{display:inline-block;margin:5px 0 2px;padding:6px 10px;border:1px solid #60758a;border-radius:7px;background:transparent;color:inherit;font-size:11px;cursor:pointer}.date-entry-help{display:block}
 .vortex{position:relative;overflow:hidden;min-height:250px;border-radius:16px;border:1px solid #51405a;background:radial-gradient(circle at 50% 50%,#5b356a 0,#211b38 18%,#101a2b 48%,#080f19 78%);display:grid;place-items:center;margin:14px 0}
 .vortex:before,.vortex:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(238,199,143,.5);border-radius:50%;box-shadow:0 0 35px rgba(202,146,219,.18),inset 0 0 35px rgba(202,146,219,.15);animation:slowPulse 8s ease-in-out infinite}
 .vortex:after{width:145px;height:145px;border-color:rgba(238,199,143,.75);animation-delay:-4s}
@@ -1046,7 +1046,7 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <div class="kicker">YOUR ORIGINAL CONFIGURATION</div><h2 class="headline">Birth Moment</h2><p class="description">Explore the natural-cycle positions at the exact moment of birth and see them together in your cycle configuration.</p>
 <div class="birth-card">
 <h3 style="margin:0 0 8px">1. Birth Moment</h3><p class="note">Enter your original birth details. This is your fixed reference and is saved independently from where you are now.</p>
-<div class="grid2"><div><label for="birthDate">Date of birth</label><input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="DD/MM/YYYY"><button type="button" class="date-picker-fallback" id="birthDatePickerFallback" onclick="toggleNativeDatePicker('birthDate','date')">Use calendar</button></div><div><label for="birthTime">Time of birth</label><input id="birthTime" type="text" inputmode="text" placeholder="HH:MM AM/PM"><button type="button" class="date-picker-fallback" id="birthTimePickerFallback" onclick="toggleNativeDatePicker('birthTime','time')">Use clock</button></div></div>
+<div class="grid2"><div><label for="birthDate">Date of birth</label><input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/yyyy"><button type="button" class="date-picker-fallback" id="birthDatePickerFallback" onclick="toggleNativeDatePicker('birthDate','date')">Use calendar</button></div><div><label for="birthTime">Time of birth</label><input id="birthTime" type="text" inputmode="text" placeholder="hh:mm am/pm"><button type="button" class="date-picker-fallback" id="birthTimePickerFallback" onclick="toggleNativeDatePicker('birthTime','time')">Use clock</button></div></div>
 <label for="birthPlace">Birth location</label><input id="birthPlace" placeholder="City, State, Country"><label for="birthZone">Birth time zone (IANA)</label><input id="birthZone" placeholder="e.g. Asia/Kolkata" value="Asia/Kolkata">
 <button class="action" id="saveBirth" type="button">Enter Birth Moment</button>
 <p class="note" id="birthStatus">Enter your birth details and save them. Current location is entered separately below.</p>
@@ -1278,8 +1278,8 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <h2 class="headline">Death Moment</h2>
 <p class="description">Enter the moment after which life felt fundamentally different—as if an old chapter had ended and a new one had begun.</p>
 <div class="reclaim-card death-form">
-<label for="deathDate">Date of the experience</label><input id="deathDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY"><button type="button" class="date-picker-fallback" id="deathDatePickerFallback" onclick="toggleNativeDatePicker('deathDate','date')">Use calendar</button>
-<label for="deathTime">Approximate time (optional)</label><input id="deathTime" type="text" inputmode="text" placeholder="HH:MM AM/PM"><button type="button" class="date-picker-fallback" id="deathTimePickerFallback" onclick="toggleNativeDatePicker('deathTime','time')">Use clock</button>
+<label for="deathDate">Date of the experience</label><input id="deathDate" type="text" inputmode="numeric" placeholder="dd/mm/yyyy"><button type="button" class="date-picker-fallback" id="deathDatePickerFallback" onclick="toggleNativeDatePicker('deathDate','date')">Use calendar</button>
+<label for="deathTime">Approximate time (optional)</label><input id="deathTime" type="text" inputmode="text" placeholder="hh:mm am/pm"><button type="button" class="date-picker-fallback" id="deathTimePickerFallback" onclick="toggleNativeDatePicker('deathTime','time')">Use clock</button>
 <label for="deathPlace">Location of the experience</label><input id="deathPlace" placeholder="City, State, Country" autocomplete="off">
 <p class="note" id="deathLocationStatus">Enter the place where the experience occurred. Its coordinates and timezone will be resolved and saved.</p>
 <label for="deathType">What kind of experience was it?</label>
@@ -2816,12 +2816,27 @@ function installSmartDateTimeInputs(){
   const input=document.getElementById(id);if(!input)return;
   input.addEventListener("blur",()=>normalizeDateTimeInput(input,kind));
   input.addEventListener("input",()=>{
-   const fallback=document.getElementById(id+"PickerFallback");
-   if(fallback)fallback.hidden=true;
-   const start=input.selectionStart??input.value.length;
+   // Keep the picker available as an optional alternative; typing remains the primary path.
    const before=input.value;
+   const start=input.selectionStart??before.length;
+   const digitsBefore=(before.slice(0,start).match(/\d/g)||[]).length;
    const formatted=kind==="date"?liveFormatDateDigits(before):liveFormatTimeEntry(before);
-   if(formatted!==before){input.value=formatted;const delta=formatted.length-before.length;try{input.setSelectionRange(Math.max(0,start+delta),Math.max(0,start+delta));}catch(e){}}
+   if(formatted!==before){
+    input.value=formatted;
+    let caret;
+    if(kind==="date"){
+     const n=Math.min(8,digitsBefore);
+     caret=n+(n>=3?1:0)+(n>=5?1:0);
+    }else{
+     const raw=before.toLowerCase();
+     const typedDigits=(raw.match(/\d/g)||[]).length;
+     const n=Math.min(4,digitsBefore);
+     caret=n<=2?3:n+1;
+     const suffixIndex=formatted.search(/\s[AP]M$/);
+     if(/[ap]\s*$/i.test(before)&&suffixIndex>=0)caret=formatted.length;
+    }
+    try{input.setSelectionRange(Math.min(caret,formatted.length),Math.min(caret,formatted.length));}catch(e){}
+   }
   });
  });
 }

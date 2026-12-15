@@ -1,4 +1,4 @@
-# KĀLA CHAKRA v103 — Testing
+# KĀLA CHAKRA v104 — Testing
 
 ## 1. Input formats
 - Birth date: type `18/11/1984`; verify it is accepted and stored as the same date.
@@ -60,3 +60,10 @@ This package has had static JavaScript syntax and ZIP integrity checks. These do
 - Type a time as `555p`; confirm it formats as `05:55 PM`. Also test a one-digit hour and an A suffix.
 - Open Jupiter and Saturn after saving a Birth Moment; confirm each redraws its own long-cycle wheel rather than retaining the Yearly wheel.
 - Confirm Jupiter labels show ordinal years and Saturn labels show 2.5-year spans.
+
+
+## v104 manual date-entry checks
+- In both Birth Moment and Death Moment, type `18111984` continuously; it should display `18/11/1984` without moving the caret into the wrong segment.
+- Continue typing the four year digits; confirm the year remains intact as `1984`.
+- Confirm Calendar and Clock buttons remain available even while the text fields contain valid entries.
+- Repeat on desktop Chrome and mobile Chrome.

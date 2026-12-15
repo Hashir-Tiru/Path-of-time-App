@@ -1,4 +1,4 @@
-# KĀLA CHAKRA — v103
+# KĀLA CHAKRA — v104
 
 A browser-based PWA for exploring natural time cycles and the KĀLA / KĀLI journey framework.
 
@@ -48,3 +48,10 @@ v103 includes a targeted fix for combined Energy Weather needle labels and clear
 - Fixed the Jupiter/Saturn weather update exception caused by referencing the wrong birth-record variable.
 - Explicitly pass the selected long-cycle type to the wheel renderer, preventing a stale Yearly wheel from remaining visible.
 - Jupiter wheel labels identify ordinal years 1–12; Saturn labels identify each 2.5-year interval.
+
+
+## v104 date-entry refinement
+- Birth Moment and Death Moment date fields use the same digit-first DD/MM/YYYY mask. Slashes are inserted automatically while typing, with caret position preserved across the day, month and year segments.
+- Calendar and clock buttons remain visible as optional alternatives instead of appearing only after a validation error.
+- Date/time placeholders are concise and shown inside the fields; redundant format instructions are not displayed.
+- The same input behavior is shared by Birth Moment and Death Moment.
