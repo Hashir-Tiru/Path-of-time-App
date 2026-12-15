@@ -1,4 +1,4 @@
-# KĀLA CHAKRA v104 — Testing
+# KĀLA CHAKRA v106 — Testing
 
 ## 1. Input formats
 - Birth date: type `18/11/1984`; verify it is accepted and stored as the same date.
@@ -62,8 +62,22 @@ This package has had static JavaScript syntax and ZIP integrity checks. These do
 - Confirm Jupiter labels show ordinal years and Saturn labels show 2.5-year spans.
 
 
-## v104 manual date-entry checks
+## v106 manual date-entry checks
 - In both Birth Moment and Death Moment, type `18111984` continuously; it should display `18/11/1984` without moving the caret into the wrong segment.
 - Continue typing the four year digits; confirm the year remains intact as `1984`.
 - Confirm Calendar and Clock buttons remain available even while the text fields contain valid entries.
 - Repeat on desktop Chrome and mobile Chrome.
+
+
+## v106 Jupiter/Saturn wheel regression
+
+- Save a Birth Moment with a valid IANA timezone.
+- Open Jupiter, then Saturn, then Jupiter again; confirm each wheel and its labels/position correspond to the selected cycle.
+- Return to Current Energy Reading and confirm the combined wheel is shown, not the last individual wheel.
+- Repeat with no saved Birth Moment; each individual tab should show its own explanatory state without a JavaScript error.
+
+
+## Image resilience (v106)
+- Confirm the Week page image loads from `images/week-cosmic-low.jpg`.
+- Confirm the KĀLI transformation image loads from `images/kali-spiral-low.jpg`.
+- For fallback testing, temporarily rename the corresponding JPG in a local copy; the image should still render from its embedded data fallback. Restore the filenames before deployment.
