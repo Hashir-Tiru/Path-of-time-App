@@ -1,49 +1,50 @@
-# KĀLA CHAKRA PWA — Test Build v70
+# KĀLA CHAKRA — v103
 
-## Current Energy Weather yearly rule
-The yearly wheel is a calendar calculation and does not require a Birth Moment. It reads the current local date from the selected Panchanga location, finds the most recent Maha Shivaratri (Krishna Chaturdashi prevailing at local Nishita Kaal), finds the immediate following New Moon, and starts Cycle 1 — Muladhara Ascending at the exact Tithi 30 → Tithi 1 boundary.
+A browser-based PWA for exploring natural time cycles and the KĀLA / KĀLI journey framework.
 
-## Location workflow
-1. Open Birth Moment → Current location for Panchanga / Energy Weather.
-2. Enter a place and select Find coordinates, or use device location.
-3. Verify latitude, longitude and IANA timezone.
-4. Select Save current location. This does not require birth date, birth time, birthplace or calculating a Birth Imprint.
-5. The saved current location is used independently for the current yearly Energy Weather and for personal calculations that need Panchanga location.
+## v103 changes
+- KĀLI Death Moment yearly configuration now uses the coordinates and IANA timezone resolved from the entered experience location. It no longer requires the separate Current Location setting merely to calculate the Death Moment's yearly position.
+- The Current Energy Reading now degrades gracefully: if one cycle layer fails, available Day, Month and Year layers are still shown with a clear explanation.
+- Daily, lunar, yearly, Jupiter and Saturn wheel labels receive a larger centered SVG viewport to reduce clipping at the left and right edges.
+- Birth Moment and Death Moment accept typed dates as `DD/MM/YYYY` and typed times as `HH:MM AM/PM` (24-hour `HH:MM` is also accepted). Calendar and clock pickers remain available as fallback controls.
+- Saved dates and times continue to use canonical ISO date and 24-hour time strings internally, preserving existing stored data.
 
-The standalone geocoder uses OpenStreetMap Nominatim and requires an internet connection. Device geolocation requires browser permission and a secure context (HTTPS or localhost).
+## Files
+- `index.html` — application
+- `sw.js` — service worker and offline app-shell caching
+- `manifest.webmanifest` — PWA manifest
+- `images/` — app illustrations
+- `icons/` — PWA icons
+- `tests/` — calculation regression tests
 
-## v70 source changes
-- Astronomy Engine rise/set calls now pass `Astronomy.Body.Sun` rather than a string body name.
-- Current yearly snapshot explicitly selects the latest annual Maha Shivaratri → following New Moon anchor relative to today's local date.
-- Current Energy Weather no longer depends on a saved Birth Moment.
-- Added an independent Save current location action so location can be saved without completing Birth Imprint.
-- Yearly calculation errors identify the specific year/location calculation failure rather than silently substituting Cycle 1.
+## Local test
+For best results, serve the folder through a local web server rather than opening `index.html` directly with `file://`. Some browsers block geocoding requests from local files.
 
-## Verification
-All inline JavaScript blocks pass Node syntax checks; ZIP integrity passes. Live Astronomy Engine/browser Panchanga output still requires runtime verification.
+From this folder, run:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.
 
 
-## v78 changes
-- Birth Moment and Current Location are presented as separate sections with independent action buttons.
-- Current Location accepts a nearby city, state and country; coordinates and IANA time zone are resolved automatically and stored for Panchanga / Energy Weather.
-- Internal coordinate and time-zone fields are hidden from the normal interface.
-- Service-worker cache version updated to v78.
+v103 includes a targeted fix for combined Energy Weather needle labels and clearer separation of current-location persistence from subsequent panel rendering. The KĀLI yearly snapshot continues to use the Death Moment location.
 
-## v81 changes
-- Opening the general Transformation Algorithm tab now displays the theory page immediately without reading the saved Death Moment or calculating a personal timeline.
-- The personal compression timeline is generated only when the user selects “Explore personal Transformation Algorithm →”.
-- Saving a Birth Moment or Death Moment no longer triggers the personal compression timeline as a side effect. The saved Death Moment and its separate cycle-configuration results remain intact.
-- The Explore action is registered independently at app startup, so it also works after a fresh launch when a Death Moment was saved earlier.
-- Service-worker cache version updated to v81.
 
-## v81 changes
-- Moved the “Explore personal Transformation Algorithm →” card into the saved Death Moment result, directly below the five-cycle configuration table and above the Death Moment wheel gallery.
-- Selecting Explore now opens the personal algorithm and scrolls directly to “Your personal starting point”, rather than leaving the user at the top of the theory page.
-- Added a scroll offset so the personal starting-point heading remains visible below the sticky navigation.
-- No cycle calculations or saved Birth / Death Moment data formats were changed.
-- Service-worker cache version updated to v81.
+## v103 date/time entry
+- Date fields accept eight digits in DDMMYYYY order without separators (for example 18111984); separators remain accepted.
+- Time fields accept compact numeric input followed by A or P (for example 555p = 05:55 PM, 5a = 05:00 AM), as well as HH:MM AM/PM and 24-hour HH:MM.
+- Valid entries are formatted on blur. Calendar/clock fallback buttons remain hidden unless validation fails.
 
-## v81 verification
-- All six inline JavaScript blocks pass Node syntax checks.
-- ZIP integrity passes.
-- UI placement and scroll behaviour still require browser testing on desktop and mobile.
+
+## v103 picker visibility fix
+- Calendar and clock fallback controls remain hidden while text entry is valid. The hidden state is enforced in CSS and they appear only after date/time validation fails.
+
+
+## v103 refinements
+- Date entry now inserts `/` automatically as DD/MM/YYYY is typed.
+- Time entry inserts `:` automatically; a single-digit hour is zero-padded, and A/P selects AM/PM. Compact input such as `555p` is still accepted.
+- Fixed the Jupiter/Saturn weather update exception caused by referencing the wrong birth-record variable.
+- Explicitly pass the selected long-cycle type to the wheel renderer, preventing a stale Yearly wheel from remaining visible.
+- Jupiter wheel labels identify ordinal years 1–12; Saturn labels identify each 2.5-year interval.

@@ -15,7 +15,7 @@ header{padding:20px 2px 12px;text-align:center}h1{font:500 29px Georgia,serif;le
 .kicker{text-align:center;color:var(--gold);font-size:12px;letter-spacing:1.7px;margin:10px 0 4px}.headline{text-align:center;font:500 23px Georgia,serif;margin:3px 0 5px}.description{text-align:center;color:var(--muted);font-size:13px;margin:0 auto 14px;max-width:520px}
 .cycle-tabs{display:flex;justify-content:center;gap:7px;margin:12px 0}.cycle-chip{border:1px solid var(--line);background:#0b2031;color:#bdcbd5;border-radius:20px;padding:7px 14px;font-size:12px;cursor:pointer}.cycle-chip.active{border-color:var(--gold);color:var(--gold);background:#2a261f}
 .wheel-card{border:1px solid #715b40;border-radius:18px;background:linear-gradient(180deg,#0b2031,#071725);padding:12px 10px 14px;box-shadow:0 10px 35px #0005}
-.wheel{width:100%;max-width:520px;height:auto;aspect-ratio:1;display:block;margin:0 auto;touch-action:pan-y}
+.wheel{width:100%;max-width:520px;height:auto;aspect-ratio:1;display:block;margin:0 auto;touch-action:pan-y;overflow:visible}
 #weatherWheel.lunar-wheel{width:100%;max-width:520px;}
 .lunar-key{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:#b9cbd7;font-size:11px;margin:7px 0 2px}.lunar-key span{display:flex;align-items:center;gap:5px}.lunar-key i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .lunar-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.lunar-table th,.lunar-table td{padding:7px 5px;border-bottom:1px solid #29445a;text-align:left}.lunar-table th{color:#eacb98;font-weight:600}.lunar-table td{color:#d4e0e8}.lunar-table tr.current{background:#20394a}.lunar-table .time{white-space:nowrap;color:#f0d5a8}
@@ -112,7 +112,7 @@ label{display:block;color:#bdcbd5;font-size:12px;margin:10px 0 5px}input,select{
 .reclaim-card p{font-size:13px;line-height:1.65;color:#c3ccd6}
 .death-form label{display:block;margin:12px 0 5px;color:#d7e1e8;font-size:12px}
 .death-form input,.death-form select,.death-form textarea{width:100%;background:#091a29;border:1px solid #35536b;border-radius:9px;color:#f4f6f8;padding:11px;font:inherit}
-.death-form textarea{min-height:76px;resize:vertical}
+.death-form textarea{min-height:76px;resize:vertical}.date-picker-fallback[hidden]{display:none!important}.date-picker-fallback{display:inline-block;margin:5px 0 2px;padding:6px 10px;border:1px solid #60758a;border-radius:7px;background:transparent;color:inherit;font-size:11px;cursor:pointer}.date-entry-help{display:block}
 .vortex{position:relative;overflow:hidden;min-height:250px;border-radius:16px;border:1px solid #51405a;background:radial-gradient(circle at 50% 50%,#5b356a 0,#211b38 18%,#101a2b 48%,#080f19 78%);display:grid;place-items:center;margin:14px 0}
 .vortex:before,.vortex:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(238,199,143,.5);border-radius:50%;box-shadow:0 0 35px rgba(202,146,219,.18),inset 0 0 35px rgba(202,146,219,.15);animation:slowPulse 8s ease-in-out infinite}
 .vortex:after{width:145px;height:145px;border-color:rgba(238,199,143,.75);animation-delay:-4s}
@@ -648,6 +648,22 @@ body[data-theme="kali"] #reclaimAbout .home-section[open]{
 #natureAbout .chakra-table.bordered-table th,
 #natureAbout .chakra-table.bordered-table td{border-color:#dedbd3}
 #natureAbout .chakra-table.bordered-table th{background:#eeeae1;color:#3c4850}
+#natureAbout .chakra-table.bordered-table td{
+  color:#263746!important;
+  background:#fff!important;
+  font-weight:500;
+}
+#natureAbout .chakra-table.bordered-table td p{
+  color:#263746!important;
+  opacity:1!important;
+}
+#natureAbout .chakra-table.bordered-table th{
+  color:#263746!important;
+  font-weight:800!important;
+}
+#natureAbout .chakra-table.bordered-table tbody tr:nth-child(even) td{
+  background:#f7f5f0!important;
+}
 #natureAbout .theory-wheel-block{background:linear-gradient(150deg,#fff,#f0eee8);border-color:#d8d2c5}
 #natureAbout .theory-wheel-block h4{color:#76613a}
 #natureAbout .theory-wheel-block .wheel-caption{color:#65727a}
@@ -881,15 +897,33 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <h4 class="cycle-subheading">Descension — The journey of integration</h4>
 <p>The descending movement describes the realised individual becoming a space through which life can unfold.</p>
 <div class="table-wrap"><table class="chakra-table bordered-table"><thead><tr><th>Chakra</th><th>Archetypal expression</th><th>Quality</th></tr></thead><tbody><tr><td><p>Ajna (add a downward arrow in all)</p></td><td><p>The Integrator</p></td><td><p>Integrating understanding and letting go of structures</p></td></tr><tr><td><p>Vishuddha</p></td><td><p>The Orchestrator</p></td><td><p>Creating space for diverse expressions and realities to unfold fully</p></td></tr><tr><td><p>Anahata</p></td><td><p>The Compassionate Presence</p></td><td><p>Emotional maturity, unconditional affection and acceptance</p></td></tr><tr><td><p>Manipura</p></td><td><p>The Powerhouse</p></td><td><p>Directed energy, mastery, discipline and transformation</p></td></tr><tr><td><p>Swadhisthana</p></td><td><p>The Embodiment of Play</p></td><td><p>Generating enjoyment, pleasure and play without being consumed by indulgence</p></td></tr><tr><td><p>Muladhara</p></td><td><p>Heaven on Earth</p></td><td><p>Bringing higher consciousness into physical existence</p></td></tr></tbody></table></div>
-<p>Arohan creates the individual. Avarohan brings the individual back to the ground.</p></div></details><details class="home-section"><summary>4. Cycles of Time in Nature</summary><div class="explain-body"><h3 class="cycle-heading">Day</h3><p>Poetically, life is a story stitched together through the repetition of days. Each day is a complete cycle of awakening, activity, culmination, withdrawal and renewal—a complete cycle of ascension and descension, and a daily window for alignment.</p>
-<p>A traditional day is divided into 30 muhurtas (24 hours), each approximately 48 minutes. To incorporate the ascension through six energy states, the seventh state at the peak, and the subsequent descension through six energy states into 30 muhurtas, we need 12 temporal states. Each state contains 2.5 muhurtas, or two hours.</p>
-<p>Our daily wheel uses 6 AM as its anchor. 6 PM is the Sahasrara point—the culmination of the ascending movement. From 6 PM, the movement descends from Sahasrara towards Ajna.</p>
-<p>The descending day is a movement of withdrawal and integration. The person is not disappearing; they are gradually releasing the structures, roles and engagements that were necessary during the day. What has been experienced is absorbed and integrated.</p>
-<p>We may already have aligned with this rhythm through culture, work or other aspects of life. For example:</p>
-<div class="table-wrap"><table class="chakra-table bordered-table"><thead><tr><th>Time</th><th>Movement</th><th>Quality of the period</th></tr></thead><tbody><tr><td><p>6–8 AM</p></td><td><p>Muladhara → Swadhisthana</p></td><td><p>Excretion, grounding, clearing and preparing the ground for a new day</p></td></tr><tr><td><p>8–10 AM</p></td><td><p>Swadhisthana → Manipura</p></td><td><p>Tea or coffee, breakfast, enjoyment and indulgence</p></td></tr><tr><td><p>10 AM–12 PM</p></td><td><p>Manipura → Anahata</p></td><td><p>Time to finish some tasks!</p></td></tr><tr><td><p>12–2 PM</p></td><td><p>Anahata → Vishuddha</p></td><td><p>An emotional lunch with friends and family</p></td></tr><tr><td><p>2–4 PM</p></td><td><p>Vishuddha → Ajna</p></td><td><p>Afternoon expression</p></td></tr><tr><td><p>4–6 PM</p></td><td><p>Ajna → Sahasrara</p></td><td><p>Clarity and ownership of the day: reflecting, understanding and widening our perspective</p></td></tr><tr><td><p>6 PM</p></td><td><p>Sahasrara point</p></td><td><p>Culmination of the day. What we do around 6 PM gives our Sahasrara its flavour: sunset, satsang, prayer, games, time with friends, etc.</p></td></tr><tr><td><p>6–8 PM</p></td><td><p>Sahasrara → Ajna</p></td><td><p>Integration. The light is leaving, and the clarity imposed from outside is slowly leaving the body</p></td></tr><tr><td><p>8–10 PM</p></td><td><p>Ajna → Vishuddha</p></td><td><p>Releasing the day’s structures and external roles</p></td></tr><tr><td><p>10 PM–12 AM</p></td><td><p>Vishuddha → Anahata</p></td><td><p>Withdrawing from communication and outward expression. (This has become humanity’s window for lovemaking.)</p></td></tr><tr><td><p>12–2 AM</p></td><td><p>Anahata → Manipura</p></td><td><p>Emotional quietening and the folding of the ego</p></td></tr><tr><td><p>2–4 AM</p></td><td><p>Manipura → Swadhisthana</p></td><td><p>Releasing identity, activity, assertion and demands</p></td></tr><tr><td><p>4–6 AM</p></td><td><p>Swadhisthana → Muladhara</p></td><td><p>Deep rest, surrender and return to the ground. A spiritual window. Ultimately, spirituality is this descent from indulgence to the ground—a reversal of prana and apana.</p></td></tr></tbody></table></div>
-<p>When we are free to arrange the day in any way, we can intuitively organise it according to our orientation.</p>
-<p>In a spiritual orientation, for example, ashram schedules often end up being arranged in a way that is closely attuned to the ascension and descension of the day’s energy body.</p>
-<p>If we could compress the energy and experience of our entire life into a single day, we would become the Sun: always shining.</p><div class="theory-wheel-block"><h4>Daily Time Chakra Wheel</h4><p class="wheel-caption">Current position · 6 AM anchor · 6 PM Sahasrara culmination</p><div class="wheel-card"><svg id="theoryDayWheel" class="wheel" viewBox="-38 -24 576 548" role="img" aria-label="Daily chakra wheel"></svg></div></div><h3 class="cycle-heading">Lunar Month</h3><p>A lunar month is the time the Moon takes to revolve around the Earth.</p>
+<p>Arohan creates the individual. Avarohan brings the individual back to the ground.</p></div></details><details class="home-section"><summary>4. Cycles of Time in Nature</summary><div class="explain-body"><h3 class="cycle-heading">Day</h3>
+<p>Poetically, life is a story stitched together through the repetition of days. Each day is a complete cycle of awakening, activity, culmination, withdrawal and renewal. A complete cycle of ascension and descension. An everyday window for alignment.</p>
+<p>Dividing a day into 24 equal parts does not make sense naturally.</p>
+<p>Traditionally, a day is divided into 30 muhurtas (24 hours), each muhurta approximately 48 minutes. To be exact, divide the time from sunrise to sunset into 15 muhurtas, and the time from sunset to the next sunrise into 15 muhurtas, giving 30 divisions of a complete day and night.</p>
+<p>Imagine sunrise is at 6 AM and sunset is at 6 PM. To incorporate the ascension through six energy states, touching the seventh and turning downward, and then descending through six energy states, we need 12 temporal states within 30 muhurtas. Each state contains 2.5 muhurtas, which is two hours in this example.</p>
+<p>Our daily wheel uses sunrise as its anchor, locating the Muladhara point. Sunset is the Sahasrara point—the culmination of Arohana. After sunset, the movement descends from Sahasrara towards Ajna.</p>
+<p>If ascending is expansion through the day, descending is the movement of withdrawal and integration. We gradually release the structures, roles and engagements that were necessary during the day. What has been experienced is absorbed and integrated.</p>
+<p>We may already have aligned with this rhythm through culture, work or other life situations. Imagine sunrise at 6 AM and sunset at 6 PM:</p>
+<div class="table-wrap"><table class="chakra-table bordered-table"><thead><tr><th>Time</th><th>Movement</th><th>Quality of the period</th></tr></thead><tbody>
+<tr><td>6–8 AM</td><td>Muladhara → Swadhisthana</td><td>Excretion, grounding, clearing and preparing the ground for a new day</td></tr>
+<tr><td>8–10 AM</td><td>Swadhisthana → Manipura</td><td>Tea or coffee, breakfast, enjoyment and indulgence</td></tr>
+<tr><td>10 AM–12 PM</td><td>Manipura → Anahata</td><td>Time to finish tasks and engage in purposeful activity</td></tr>
+<tr><td>12–2 PM</td><td>Anahata → Vishuddha</td><td>An emotional lunch with friends and family</td></tr>
+<tr><td>2–4 PM</td><td>Vishuddha → Ajna</td><td>Afternoon expression, communication and clarity</td></tr>
+<tr><td>4–6 PM</td><td>Ajna → Sahasrara</td><td>Clarity and ownership of the day; reflecting, understanding and widening perspective</td></tr>
+<tr><td>6 PM</td><td>Sahasrara point</td><td>Culmination of the day. What we do around sunset gives the flavour of our Sahasrara: satsang, prayer, games, friends and so on.</td></tr>
+<tr><td>6–8 PM</td><td>Sahasrara → Ajna</td><td>Integration. The light is leaving, and the clarity imposed by the outside world gradually leaves the body.</td></tr>
+<tr><td>8–10 PM</td><td>Ajna → Vishuddha</td><td>Releasing the day’s structures and external roles</td></tr>
+<tr><td>10 PM–12 AM</td><td>Vishuddha → Anahata</td><td>Withdrawing from communication and outward expression; a window that has become associated with lovemaking for humanity.</td></tr>
+<tr><td>12–2 AM</td><td>Anahata → Manipura</td><td>Emotional quietening and the folding inward of the ego</td></tr>
+<tr><td>2–4 AM</td><td>Manipura → Swadhisthana</td><td>Releasing identity, activity, assertion and demands</td></tr>
+<tr><td>4–6 AM</td><td>Swadhisthana → Muladhara</td><td>Deep rest, surrender and return to the ground. A spiritual window: ultimately, spirituality is this descent from indulgence to ground—the reversal of Prana and Apana.</td></tr>
+</tbody></table></div>
+<p>When we have the freedom to arrange the day in any way, we can intuitively organise it according to our orientation.</p>
+<p>In a spiritual orientation, for example, ashram schedules often end up being arranged in a way that is closely attuned to this ascension and descension in the energy body of the day.</p>
+<p><em>If we could compress the energy and experience of our entire life into a single day, we would become the Sun: always shining.</em></p>
+<div class="theory-wheel-block"><h4>Daily Time Chakra Wheel</h4><p class="wheel-caption">Current position · local sunrise anchor · local sunset Sahasrara culmination</p><div class="wheel-card"><svg id="theoryDayWheel" class="wheel" viewBox="-38 -24 576 548" role="img" aria-label="Daily chakra wheel"></svg></div></div><h3 class="cycle-heading">Lunar Month</h3><p>A lunar month is the time the Moon takes to revolve around the Earth.</p>
 <p>A lunar month is divided into 30 tithis: 15 ascending (waxing) and 15 descending (waning). Dividing these 30 tithis into twelve states gives 2.5 tithis per state. Beginning after Amavasya, the cycle ascends towards Purnima and descends towards the next Amavasya.</p>
 <p>The Moon is the mind, particularly its emotional dimension. The Moon creates waves in the mind, which moves through phases just as the Moon does. At Purnima, the mind reaches its peak; towards Amavasya, it withdraws. In the final phase, from 27.5 to 30, we have Pradosham, Monthly Shivaratri and Amavasya, all considered conducive to liberation.</p>
 <p>Yogic culture is closely attuned to the tithi cycle. Aligning with the quality of the tithis is the easiest way for grihasthas to align with natural rhythms. Then we becomes the moon. More space to manifest and withdraw. Whatever has happened, it will be over by next amavasi.</p>
@@ -1012,7 +1046,7 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <div class="kicker">YOUR ORIGINAL CONFIGURATION</div><h2 class="headline">Birth Moment</h2><p class="description">Explore the natural-cycle positions at the exact moment of birth and see them together in your cycle configuration.</p>
 <div class="birth-card">
 <h3 style="margin:0 0 8px">1. Birth Moment</h3><p class="note">Enter your original birth details. This is your fixed reference and is saved independently from where you are now.</p>
-<div class="grid2"><div><label for="birthDate">Date of birth</label><input id="birthDate" type="date"></div><div><label for="birthTime">Time of birth</label><input id="birthTime" type="time"></div></div>
+<div class="grid2"><div><label for="birthDate">Date of birth</label><input id="birthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="DD/MM/YYYY"><button type="button" class="date-picker-fallback" id="birthDatePickerFallback" onclick="toggleNativeDatePicker('birthDate','date')">Use calendar</button></div><div><label for="birthTime">Time of birth</label><input id="birthTime" type="text" inputmode="text" placeholder="HH:MM AM/PM"><button type="button" class="date-picker-fallback" id="birthTimePickerFallback" onclick="toggleNativeDatePicker('birthTime','time')">Use clock</button></div></div>
 <label for="birthPlace">Birth location</label><input id="birthPlace" placeholder="City, State, Country"><label for="birthZone">Birth time zone (IANA)</label><input id="birthZone" placeholder="e.g. Asia/Kolkata" value="Asia/Kolkata">
 <button class="action" id="saveBirth" type="button">Enter Birth Moment</button>
 <p class="note" id="birthStatus">Enter your birth details and save them. Current location is entered separately below.</p>
@@ -1244,8 +1278,10 @@ body[data-theme="kali"] #reclaimAbout{box-shadow:none}
 <h2 class="headline">Death Moment</h2>
 <p class="description">Enter the moment after which life felt fundamentally different—as if an old chapter had ended and a new one had begun.</p>
 <div class="reclaim-card death-form">
-<label for="deathDate">Date of the experience</label><input id="deathDate" type="date">
-<label for="deathTime">Approximate time (optional)</label><input id="deathTime" type="time">
+<label for="deathDate">Date of the experience</label><input id="deathDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY"><button type="button" class="date-picker-fallback" id="deathDatePickerFallback" onclick="toggleNativeDatePicker('deathDate','date')">Use calendar</button>
+<label for="deathTime">Approximate time (optional)</label><input id="deathTime" type="text" inputmode="text" placeholder="HH:MM AM/PM"><button type="button" class="date-picker-fallback" id="deathTimePickerFallback" onclick="toggleNativeDatePicker('deathTime','time')">Use clock</button>
+<label for="deathPlace">Location of the experience</label><input id="deathPlace" placeholder="City, State, Country" autocomplete="off">
+<p class="note" id="deathLocationStatus">Enter the place where the experience occurred. Its coordinates and timezone will be resolved and saved.</p>
 <label for="deathType">What kind of experience was it?</label>
 <select id="deathType">
 <option value="">Choose a description (optional)</option>
@@ -1440,6 +1476,73 @@ function solarEventUTC(localDate,lat,lon,zone,sunrise){
  if(!event||!event.date)return null;
  return localDateString(event.date,zone)===localDate?event.date:null;
 }
+function addLocalCalendarDays(dateStr,days){
+ const [y,m,d]=dateStr.split("-").map(Number);
+ return new Date(Date.UTC(y,m-1,d+days)).toISOString().slice(0,10);
+}
+const solarSnapshotCache=new Map();
+function solarDaySnapshot(instant,loc){
+ if(!loc||!Number.isFinite(+loc.lat)||!Number.isFinite(+loc.lon)||!loc.zone)
+  throw new Error("A saved location with coordinates and timezone is required for the local solar day.");
+ const date=localDateString(instant,loc.zone);
+ const cacheKey=[loc.lat,loc.lon,loc.zone,date,Math.floor(instant.getTime()/10000)].join("|");
+ if(solarSnapshotCache.has(cacheKey))return solarSnapshotCache.get(cacheKey);
+ const todaySunrise=solarEventUTC(date,+loc.lat,+loc.lon,loc.zone,true);
+ const todaySunset=solarEventUTC(date,+loc.lat,+loc.lon,loc.zone,false);
+ const tomorrowSunrise=solarEventUTC(addLocalCalendarDays(date,1),+loc.lat,+loc.lon,loc.zone,true);
+ const yesterdaySunset=solarEventUTC(addLocalCalendarDays(date,-1),+loc.lat,+loc.lon,loc.zone,false);
+ let start,end,phase;
+ if(todaySunrise&&todaySunset&&instant>=todaySunrise&&instant<todaySunset){start=todaySunrise;end=todaySunset;phase="day";}
+ else if(todaySunset&&tomorrowSunrise&&instant>=todaySunset){start=todaySunset;end=tomorrowSunrise;phase="night";}
+ else if(yesterdaySunset&&todaySunrise){start=yesterdaySunset;end=todaySunrise;phase="night";}
+ else throw new Error("A sunrise or sunset could not be found for this location and date. The local solar cycle is unavailable at this latitude/season.");
+ if(!(end>start))throw new Error("The local sunrise/sunset interval is invalid for this date.");
+ const duration=end.getTime()-start.getTime(),fraction=Math.max(0,Math.min(0.999999999,(instant.getTime()-start.getTime())/duration));
+ const interval=Math.min(5,Math.floor(fraction*6));
+ const stage=(phase==="day"?0:6)+interval+(fraction*6-interval);
+ const nextTransition=new Date(start.getTime()+duration*(interval+1)/6);
+ const dayStart=todaySunrise,dayEnd=todaySunset,nightStart=todaySunset,nightEnd=tomorrowSunrise;
+ const result={ready:true,phase,date,stage,index:Math.min(11,Math.floor(stage)),progress:stage/12,start,end,nextTransition,dayStart,dayEnd,nightStart,nightEnd,dayIntervalMs:dayStart&&dayEnd?(dayEnd-dayStart)/6:null,nightIntervalMs:nightStart&&nightEnd?(nightEnd-nightStart)/6:null,location:loc};
+ solarSnapshotCache.set(cacheKey,result);if(solarSnapshotCache.size>24)solarSnapshotCache.delete(solarSnapshotCache.keys().next().value);
+ return result;
+}
+function solarStageAt(instant,loc){return solarDaySnapshot(instant,loc).stage;}
+function solarClock(date,zone){return date?date.toLocaleTimeString("en-IN",{timeZone:zone,hour:"numeric",minute:"2-digit",hour12:true}):"—";}
+function solarStageBoundary(snapshot,index){
+ if(!snapshot||index<0||index>12)return null;
+ if(index<=6){
+  if(!snapshot.dayStart||!snapshot.dayIntervalMs)return null;
+  return new Date(snapshot.dayStart.getTime()+snapshot.dayIntervalMs*index);
+ }
+ if(!snapshot.nightStart||!snapshot.nightIntervalMs)return null;
+ return new Date(snapshot.nightStart.getTime()+snapshot.nightIntervalMs*(index-6));
+}
+function solarTimesCaption(snapshot,zone){
+ if(!snapshot)return "Sunrise: unavailable · Sunset: unavailable";
+ return `Sunrise: ${solarClock(snapshot.dayStart,zone)} · Sunset: ${solarClock(snapshot.dayEnd,zone)}`;
+}
+async function fetchWithTimeout(url,options={},timeoutMs=30000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{return await fetch(url,{...options,signal:controller.signal});}
+ catch(error){
+  if(error&&error.name==="AbortError")throw new Error("The location service took too long to respond. Check your connection and try again.");
+  throw error;
+ }finally{clearTimeout(timer);}
+}
+function escapeHTML(value){return String(value??"").replace(/[&<>"\"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));}
+async function resolvePlaceRecord(place){
+ const query=String(place||"").trim();if(!query)throw new Error("Enter a city, state and country.");
+ const url=`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&q=${encodeURIComponent(query)}`;
+ const response=await fetchWithTimeout(url,{headers:{"Accept":"application/json"}});if(!response.ok)throw new Error(`Place lookup returned ${response.status}.`);
+ const results=await response.json();if(!results.length)throw new Error("Location not found. Add the state and country and try again.");
+ const result=results[0],lat=Number(result.lat),lon=Number(result.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new Error("The location service returned invalid coordinates.");
+ const tzResponse=await fetchWithTimeout(`https://timeapi.io/api/TimeZone/coordinate?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}`);if(!tzResponse.ok)throw new Error(`Timezone lookup returned ${tzResponse.status}.`);
+ const tzData=await tzResponse.json(),zone=tzData.timeZone||tzData.timezone||tzData.ianaTimeId;if(!zone)throw new Error("The timezone service did not return an IANA timezone.");
+ new Intl.DateTimeFormat("en-US",{timeZone:zone});
+ const a=result.address||{},label=[a.city||a.town||a.village||a.municipality||a.county,a.state,a.country].filter(Boolean).join(", ")||query;
+ return {lat,lon,zone,label};
+}
 function findMahaShivaratri(year,loc){
  if(!astronomyReady())throw new Error("Astronomy Engine is required to calculate Maha Shivaratri.");
  // Maha Shivaratri is Magha Krishna Chaturdashi, not every monthly
@@ -1555,8 +1658,8 @@ function buildYearlyModel(anchorRecord,nextAnchorRecord,loc){
  if(yearlyModelCache.size>8)yearlyModelCache.delete(yearlyModelCache.keys().next().value);
  return model;
 }
-function yearlyCycleSnapshot(now=new Date()){
- const loc=panchangaConfig();
+function yearlyCycleSnapshot(now=new Date(),locationOverride=null){
+ const loc=locationOverride||panchangaConfig();
  if(!loc)return {ready:false,reason:"Set your current Panchanga location in Birth Moment → Current location. Birth date and birth time are not required for Current Energy Weather."};
  if(!astronomyReady())return {ready:false,reason:"Astronomy Engine is unavailable; the yearly cycle cannot be calculated."};
  const localYear=Number(localDateString(now,loc.zone).slice(0,4));
@@ -1603,7 +1706,7 @@ function quantizedTwelveStateProgress(elapsed, totalPeriod, subdivisions=6){
 }
 
 const cycleData={
- daily:{title:"Daily Cycle",desc:"A 24-hour cycle anchored at 6 AM",labels:["6 AM","8 AM","10 AM","12 PM","2 PM","4 PM","6 PM","8 PM","10 PM","12 AM","2 AM","4 AM"],theory:"<h3>The daily rhythm</h3><p>Life is a story stitched together through the repetition of days. Each day is a complete cycle of awakening, activity, culmination, withdrawal and renewal. If we could compress the energy and experience of our entire life into a single day, we would become the Sun: rising, unfolding, reaching our fullness and eventually returning to rest.</p><p>The daily wheel follows a 24-hour cycle anchored at 6 AM. We divide the day into 30 muhurtas of approximately 48 minutes each. Dividing these into twelve temporal states gives 2.5 muhurtas, or approximately two hours, per state.</p><p><strong>6 PM is the Sahasrara point</strong>, the culmination of the day’s ascending movement. From 6 to 8 PM, the wheel moves from Sahasrara towards Ajna while Descending. The interval is a transition, not a two-hour Sahasrara state.</p><h3>The movement through the day</h3><table class=\"chakra-table\"><thead><tr><th>Time</th><th>Movement</th><th>Quality of the period</th></tr></thead><tbody><tr><td>6–8 AM</td><td>Muladhara → Swadhisthana</td><td>Grounding, clearing and preparing the ground for a new day</td></tr><tr><td>8–10 AM</td><td>Swadhisthana → Manipura</td><td>Enjoyment, pleasure, attraction and social connection</td></tr><tr><td>10 AM–12 PM</td><td>Manipura → Anahata</td><td>Action, ambition, will and work</td></tr><tr><td>12–2 PM</td><td>Anahata → Vishuddha</td><td>Relationships, affection and emotional connection</td></tr><tr><td>2–4 PM</td><td>Vishuddha → Ajna</td><td>Expression, communication and clarity within the day’s reality</td></tr><tr><td>4–6 PM</td><td>Ajna → Sahasrara</td><td>Reflection, understanding and widening perspective</td></tr><tr><td>6 PM</td><td>Sahasrara point</td><td>Turning point of the ascending movement</td></tr><tr><td>6–8 PM</td><td>Sahasrara → Ajna</td><td>Beginning of withdrawal and integration</td></tr><tr><td>8–10 PM</td><td>Ajna → Vishuddha</td><td>Releasing the day’s structures and external roles</td></tr><tr><td>10 PM–12 AM</td><td>Vishuddha → Anahata</td><td>Withdrawing from communication and outward expression</td></tr><tr><td>12–2 AM</td><td>Anahata → Manipura</td><td>Emotional quietening and inward settling</td></tr><tr><td>2–4 AM</td><td>Manipura → Swadhisthana</td><td>Releasing activity, assertion and demands</td></tr><tr><td>4–6 AM</td><td>Swadhisthana → Muladhara</td><td>Deep rest, surrender and return to the ground</td></tr></tbody></table><p>The descending day is not a loss of identity or existence. The person gradually releases the structures and engagements that were necessary during the day; experience is absorbed and integrated. At 6 AM, the cycle returns to Muladhara and renewal begins.</p><p><strong>Ascending</strong> unfolds the individual through engagement with life. <strong>Descending</strong> withdraws and integrates what has been lived, allowing the individual to become a space for life to unfold.</p>",progress:()=>{let d=new Date(new Date().toLocaleString("en-US",{timeZone:getCurrentCycleTimeZone()})),m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;return Math.floor((((m-360+1440)%1440)/30))/48},current:()=>{let d=new Date(new Date().toLocaleString("en-US",{timeZone:getCurrentCycleTimeZone()})),m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;let i=Math.floor(((m-360+1440)%1440)/120);return i},next:()=>{const now=new Date(),zone=getCurrentCycleTimeZone(),d=new Date(now.toLocaleString("en-US",{timeZone:zone})),m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60,offset=(m-360+1440)%1440,n=30-(offset%30);return new Date(now.getTime()+n*60000).toLocaleTimeString("en-IN",{timeZone:zone,hour:"numeric",minute:"2-digit"})}},
+ daily:{title:"Daily Cycle",desc:"Local sunrise to sunset and sunset to next sunrise",labels:["Sunrise · Muladhara","Day · Swadhisthana","Day · Manipura","Day · Anahata","Day · Vishuddha","Day · Ajna","Sunset · Sahasrara","Night · Ajna","Night · Vishuddha","Night · Anahata","Night · Manipura","Night · Swadhisthana"],theory:"<h3>The daily solar rhythm</h3><p>The daily wheel is anchored to the local Sun, not a fixed civil-clock hour. Sunrise begins the ascending movement; sunset is its Sahasrara turning point. The interval from sunset to the next sunrise carries the descending movement.</p><p>Daylight is divided into 15 variable daytime Muhūrtas and night into 15 variable nighttime Muhūrtas. Each of the six ascending and six descending chakra stages spans 2.5 Muhūrtas. Daytime and nighttime Muhūrtas can have different clock durations as the seasons change.</p><p>The cycle crosses civil midnight without resetting. It begins again only at the next local sunrise.</p>",progress:()=>{const loc=panchangaConfig();if(!loc)return 0;try{return solarDaySnapshot(new Date(),loc).progress}catch(e){return 0}},current:()=>{const loc=panchangaConfig();if(!loc)return 0;try{return solarDaySnapshot(new Date(),loc).index}catch(e){return 0}},next:()=>{const loc=panchangaConfig();if(!loc)return "Set current location";try{return solarClock(solarDaySnapshot(new Date(),loc).nextTransition,loc.zone)}catch(e){return "Solar event unavailable"}}},
  lunar:{title:"Lunar Monthly Cycle",desc:"New Moon to New Moon · 30 Tithis",labels:["Amavasya","Ascending Tritiya","Ascending Panchami","Ascending Ashtami","Ascending Ekadashi","Ascending Trayodashi","Purnima","Descending Tritiya","Descending Panchami","Descending Ashtami","Descending Ekadashi","Descending Trayodashi"],theory:"<h3>The lunar rhythm — Movement of mind</h3><p>In our framework, the Moon represents the mind. As the Moon waxes, reaches fullness at Purnima and wanes towards Amavasya, the mind is understood to move through corresponding phases of opening, expansion, culmination and withdrawal.</p><p>A lunar month is divided into 30 tithis. We divide these into twelve temporal states of 2.5 tithis each. Beginning at Amavasya, the cycle ascends through the chakras towards Purnima at Sahasrara, then descends towards the next Amavasya.</p><h3>Rahu and Ketu — Mind orientation</h3><p>Rahu is the ascending lunar node, where the Moon crosses the ecliptic from south to north; Ketu is the descending node. Between Rahu and Ketu, the Moon is north of the ecliptic; between Ketu and Rahu, it is south of it.</p><p>In our interpretive model, the Rahu-to-Ketu arc represents a futuristic orientation: the emerging, unfamiliar and yet-to-come. The Ketu-to-Rahu arc represents familiarity: the remembered, inherited and already experienced. This is a symbolic interpretation layered onto the astronomical node positions.</p><p>Actual tithi durations vary, so the needle follows lunar progress rather than equal clock-time divisions.</p>",progress:()=>lunarCycleProgress(),current:()=>Math.min(11,Math.floor(lunarCycleProgress()*12)),next:()=>"Next tithi boundary varies"},
  yearly:{title:"Yearly Cycle",desc:"Twelve temporal states · Adhika Masa extends its corresponding cycle",labels:["Muladhara (Cycle 1)","Swadhisthana (Cycle 2)","Manipura (Cycle 3)","Anahata (Cycle 4)","Vishuddha (Cycle 5)","Ajna (Cycle 6)","Sahasrara (Cycle 7)","Ajna (Cycle 8)","Vishuddha (Cycle 9)","Anahata (Cycle 10)","Manipura (Cycle 11)","Swadhisthana (Cycle 12)"],theory:"<h3>The yearly rhythm</h3><p>The yearly framework begins with Cycle 1 at Muladhara and moves through twelve temporal states: six ascending states towards Sahasrara, followed by six descending states, ending at Swadhisthana Descending in Cycle 12.</p><p>Adhika Masa is included within its corresponding chakra cycle. Whenever Adhika Masa occurs, it and the following Nija Masa share the same chakra cycle; no thirteenth state is created and the following cycle begins after the Nija Masa.</p><p>The yearly rhythm reflects three related but differently timed layers: the physical northward turn of the Sun at the winter solstice; its environmental and cultural reflection around Makara Sankranti; and the energetic year’s opening with the New Moon after Mahashivaratri. Their timing is not identical, and this seasonal offset is especially visible at the yearly scale.</p><p>Cycle dates are calculated from the selected location: Maha Shivaratri is identified by Krishna Chaturdashi prevailing during local Nishita Kaal, and Cycle 1 begins at the exact Amavasya-ending / Tithi 1 starting instant immediately afterwards. An Adhika Masa and its following Nija Masa share the same chakra state.</p>",progress:()=>yearlyCycleSnapshot().progress,current:()=>yearlyCycleSnapshot().index,next:()=>"Next yearly chakra transition"}
 };
@@ -1749,7 +1852,7 @@ function lunarNodeCrossings(start,end){
  return events;
 }
 function drawLunarWheel(now,svgId="weatherWheel",overridePos=null){
- const svg=document.getElementById(svgId);svg.classList.add("lunar-wheel");svg.setAttribute("viewBox","-130 -92 760 684");
+ const svg=document.getElementById(svgId);svg.classList.add("lunar-wheel");svg.setAttribute("viewBox","-38 -24 576 548");svg.setAttribute("preserveAspectRatio","xMidYMid meet");
  let h=`<defs><radialGradient id="lunarBg"><stop stop-color="#18384e"/><stop offset="1" stop-color="#071725"/></radialGradient><filter id="moonGlow"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="moonClip"><circle cx="250" cy="250" r="43"/></clipPath></defs>`;
  h+=`<circle cx="250" cy="250" r="222" fill="none" stroke="#7890a0" stroke-width="1.3"/><circle cx="250" cy="250" r="185" fill="none" stroke="#29485c" stroke-width="1"/>`;
  // Ascending and descending arcs, following the hand-drawn orientation.
@@ -1811,10 +1914,14 @@ function drawLunarWheel(now,svgId="weatherWheel",overridePos=null){
  }
  svg.innerHTML=h;
 }
-function drawWheel(id,progress,labels,exactLocalTime=null){
+function drawWheel(id,progress,labels,exactLocalTime=null,dailySolar=null,cycleOverride=null){
  const svg=document.getElementById(id),p=Math.max(0,Math.min(.9999,progress));
- const isDaily=window.activeCycle==="daily",cx=250,cy=250,R=222;
- svg.setAttribute("viewBox","-100 -58 700 582");
+ const cx=250,cy=250,R=222;
+ // All 12-state weather wheels share the same square-safe viewport. This keeps
+ // Jupiter and Saturn at exactly the same rendered scale as Day and Year, while
+ // leaving enough room for the outer labels on narrow screens.
+ svg.setAttribute("viewBox","-38 -24 576 548");
+ svg.setAttribute("preserveAspectRatio","xMidYMid meet");
  const names=["Muladhara","Swadhisthana","Manipura","Anahata","Vishuddha","Ajna","Sahasrara","Ajna","Vishuddha","Anahata","Manipura","Swadhisthana"];
  let html=`<defs><radialGradient id="cycleDisc"><stop stop-color="#18384e"/><stop offset="1" stop-color="#071725"/></radialGradient><filter id="cycleGlow"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="solarClip"><circle cx="${cx}" cy="${cy}" r="43"/></clipPath></defs>`;
  html+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#7890a0" stroke-width="1.3"/><circle cx="${cx}" cy="${cy}" r="185" fill="none" stroke="#29485c" stroke-width="1"/>`;
@@ -1824,11 +1931,18 @@ function drawWheel(id,progress,labels,exactLocalTime=null){
   html+=`<line x1="${pt.x}" y1="${pt.y}" x2="${q.x}" y2="${q.y}" stroke="#c2d0d9" stroke-width="1.3" opacity=".8"/>`;
  }
  const wheelId=id.toLowerCase();
- const cycleKind=(wheelId.includes("saturn")||window.selectedWeatherCycle==="saturn")?"saturn":
-   ((wheelId.includes("jupiter")||window.selectedWeatherCycle==="jupiter")?"jupiter":
-   (wheelId.includes("month")||wheelId.includes("lunar")||window.selectedWeatherCycle==="lunar"?"lunar":
-   (wheelId.includes("year")||wheelId.includes("theoryyear")||window.selectedWeatherCycle==="yearly"?"year":
-   (wheelId.includes("day")||isDaily?"day":"year"))));
+ // Prefer an explicit type from the caller. This prevents a weather tab's stale
+ // selection from changing the labels of a different wheel or view.
+ let cycleKind=cycleOverride;
+ if(!cycleKind){
+  if(wheelId.includes("saturn"))cycleKind="saturn";
+  else if(wheelId.includes("jupiter"))cycleKind="jupiter";
+  else if(wheelId.includes("lunar")||wheelId.includes("month"))cycleKind="lunar";
+  else if(wheelId.includes("year"))cycleKind="year";
+  else if(wheelId.includes("day"))cycleKind="day";
+  else cycleKind=window.selectedWeatherCycle||window.activeCycle||"year";
+ }
+ const isDaily=cycleKind==="day";
  const dialCount=cycleKind==="day"?24:cycleKind==="saturn"?30:cycleKind==="lunar"?30:12;
  for(let mark=0;mark<=dialCount;mark++){
   const a=mark/dialCount*Math.PI*2;
@@ -1849,8 +1963,15 @@ function drawWheel(id,progress,labels,exactLocalTime=null){
   // Each outer chakra-state label reads the matching position on the existing inner cycle.
   let marker="";
   if(cycleKind==="day"){
-   const hour=(6+i*2)%24, h12=hour%12||12, suffix=hour<12?"AM":"PM";
-   marker=`${h12}${suffix}`;
+   if(wheelId.includes("theoryday")){
+    const theoryHours=[6,8,10,12,14,16,18,20,22,0,2,4];
+    const hour=theoryHours[i],h12=hour%12||12;
+    marker=`${h12}${hour<12?"AM":"PM"}`;
+   }else{
+    const boundary=solarStageBoundary(dailySolar,i);
+    const zone=dailySolar?.location?.zone||"Asia/Kolkata";
+    marker=boundary?solarClock(boundary,zone):"Solar time";
+   }
   }else if(cycleKind==="lunar"){
    marker=`Tithi ${Math.round(i*2.5)}`;
   }else if(cycleKind==="saturn"){
@@ -1859,7 +1980,7 @@ function drawWheel(id,progress,labels,exactLocalTime=null){
   }else if(cycleKind==="jupiter"){
    marker=`Year ${i}`;
   }else if(cycleKind==="year"){
-   marker=`Cycle ${i+1}`;
+   marker=`${ordinalCycle(i+1)} Cycle`;
   }else{
    marker=`Lunar cycle ${i}`;
   }
@@ -1888,17 +2009,17 @@ function drawWheel(id,progress,labels,exactLocalTime=null){
  }else if(cycleKind==="lunar"){
   wheelMeta=`Tithi ${Math.min(30,Math.floor((p*30))+1)}`;
  }else if(cycleKind==="saturn"){
-  const val=wheelIndex*2.5;
-  wheelMeta=`Year ${Number.isInteger(val)?val:val.toFixed(1)}`;
+  const start=wheelIndex*2.5,end=(wheelIndex+1)*2.5;
+  wheelMeta=`Years ${Number.isInteger(start)?start:start.toFixed(1)}–${Number.isInteger(end)?end:end.toFixed(1)}`;
  }else if(cycleKind==="jupiter"){
-  wheelMeta=`Year ${wheelIndex}`;
+  wheelMeta=`${ordinalCycle(wheelIndex+1)} year`;
  }else{
   wheelMeta=`Lunar cycle ${wheelIndex+1}`;
  }
  const displayNames=["Muladhara","Swadishtana","Manipura","Anahata","Vishuddha","Ajna","Sahasrara","Ajna","Vishuddha","Anahata","Manipura","Swadishtana"];
  const nextNames=["Swadishtana","Manipura","Anahata","Vishuddha","Ajna","Sahasrara","Ajna","Vishuddha","Anahata","Manipura","Swadishtana","Muladhara"];
  const centerTransition=wheelIndex===6?"Sahasrara":`${displayNames[wheelIndex]} to ${nextNames[wheelIndex]}`;
- if(cycleKind==="year") wheelMeta=`Yearly cycle ${wheelIndex+1}`;
+ if(cycleKind==="year") wheelMeta=`${ordinalCycle(wheelIndex+1)} cycle`;
  const centerDirection=wheelIndex===6?"Turning point":wheelDirection;
  html+=`<text x="${cx}" y="130" fill="#ffe0ad" font-size="20" font-weight="800" text-anchor="middle">${centerDirection}</text><text x="${cx}" y="156" fill="#e1edf5" font-size="16" font-weight="700" text-anchor="middle">${centerTransition}</text><text x="${cx}" y="181" fill="#e1edf5" font-size="15" font-weight="700" text-anchor="middle">${wheelMeta}</text>`;
  svg.innerHTML=html;
@@ -1920,7 +2041,7 @@ function renderDailyWeatherReading(){
  const weekdayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const chakraNamesWeek=['Muladhara','Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara'];
  let selectedPeak=safeLocalGet('kalaChakraSahasraraDay','Wednesday')||'Wednesday';
- const today=new Date(),todayName=weekdayNames[today.getDay()];
+ const today=new Date(),todayName=new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:getCurrentCycleTimeZone()}).format(today);
  const peakIndex=weekdayNames.indexOf(selectedPeak),todayIndex=weekdayNames.indexOf(todayName);
  const weekOffset=(todayIndex-peakIndex+7)%7;
  const weekChakra=chakraNamesWeek[(weekOffset+6)%7];
@@ -1931,7 +2052,7 @@ function renderDailyWeatherReading(){
  if(birthRecord&&birthRecord.date&&birthRecord.time){
   try{
    const birth=makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata');
-   const age=ageAt(birth,new Date());
+   const age=ageAt(birth,new Date(),birthRecord.zone||"Asia/Kolkata");
    jupiter=describeTemporalStage((age.total%12));
    saturn=describeTemporalStage((age.total%30)/30*12);
    longCycleNote=`The long-cycle influences are calculated from the saved Birth Moment: ${Math.floor(age.total/12)} complete Jupiter cycle(s) and ${Math.floor(age.total/30)} complete Saturn cycle(s) have elapsed.`;
@@ -1966,8 +2087,8 @@ function renderDailyWeatherReading(){
   ['Week · Civilisational influence',{direction:weekState.direction,chakra:weekChakra,transition:`${weekChakra} influence`,marker:todayName}]
  ];
  if(yearlySnapshot.ready) readingLayers.splice(2,0,['Yearly · Larger context',readingLine(yearlySnapshot.progress*12,`Cycle ${yearlySnapshot.cycle}`)]);
- if(jupiter) readingLayers.push(['Jupiter · 12-year influence',readingLine(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date()).total%12,`Jupiter year ${Math.floor(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date()).total%12)+1}`)]);
- if(saturn) readingLayers.push(['Saturn · 30-year influence',readingLine(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date()).total%30/30*12,`Saturn year ${Math.floor(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date()).total%30)+1}`)]);
+ if(jupiter) readingLayers.push(['Jupiter · 12-year influence',readingLine(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date(),birthRecord.zone||'Asia/Kolkata').total%12,`Jupiter year ${Math.floor(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date(),birthRecord.zone||'Asia/Kolkata').total%12)+1}`)]);
+ if(saturn) readingLayers.push(['Saturn · 30-year influence',readingLine(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date(),birthRecord.zone||'Asia/Kolkata').total%30/30*12,`Saturn year ${Math.floor(ageAt(makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata'),new Date(),birthRecord.zone||'Asia/Kolkata').total%30)+1}`)]);
 
 
  const chakraVoice={
@@ -2042,7 +2163,7 @@ function renderDailyWeatherReading(){
   ?"Give space to what is settling. Not everything needs to be carried forward or immediately explained."
   :"Allow a little stillness around this turning point; something may be gathering before its next movement.";
  const birthMoment=(()=>{try{return makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||'Asia/Kolkata')}catch(e){return null}})();
- const elapsed=birthMoment?ageAt(birthMoment,new Date()).total:null;
+ const elapsed=birthMoment?ageAt(birthMoment,new Date(),birthRecord.zone||"Asia/Kolkata").total:null;
  const longNote=elapsed!==null?`The Jupiter and Saturn positions are calculated from the saved Birth Moment: ${Math.floor(elapsed/12)} complete Jupiter cycle(s) and ${Math.floor(elapsed/30)} complete Saturn cycle(s) have elapsed.`:"Save your Birth Moment to include the personal Jupiter and Saturn climate.";
  document.getElementById('weatherReadingText').innerHTML=
   `<div class="weather-reading-opening"><span class="weather-reading-eyebrow">THE WEATHER OF THIS MOMENT</span><p>${dailyData?transitionVoice(dailyData):""}</p></div>${lunarData?`<p>${transitionVoice(lunarData)}</p>`:""}${yearlyData?`<p>${transitionVoice(yearlyData)}</p>`:""}<p>${synthesisParts.join(" ")}</p><p class="weather-reading-closing">${closing}</p><small class="weather-reading-footnote">${longNote}</small>`;
@@ -2051,8 +2172,12 @@ function renderDailyWeatherReading(){
  }catch(readingError){
   const layers=document.getElementById('weatherReadingLayers');
   const text=document.getElementById('weatherReadingText');
-  if(layers)layers.innerHTML='<p class="note">Reading temporarily unavailable. Reopen Energy Weather or check the saved cycle configuration.</p>';
-  if(text)text.textContent='The daily reading could not be assembled from the current cycle data. The individual Day, Lunar and Year wheels remain available.';
+  const partial=[];
+  try{const d=describeTemporalStage(currentCycleStage('daily'));partial.push(`<p><strong>Day:</strong> ${escapeHTML(d.direction)} · ${escapeHTML(d.chakra||d.transition||'Current daily position')}</p>`);}catch(e){partial.push('<p><strong>Day:</strong> Daily solar position unavailable. Check the saved current location.</p>');}
+  try{const l=describeTemporalStage(currentCycleStage('lunar'));partial.push(`<p><strong>Month:</strong> ${escapeHTML(l.direction)} · ${escapeHTML(l.chakra||l.transition||'Current lunar position')}</p>`);}catch(e){partial.push('<p><strong>Month:</strong> Lunar position unavailable. Check the astronomy engine connection.</p>');}
+  try{const y=yearlyCycleSnapshot();if(y.ready){const v=describeTemporalStage(y.progress*12);partial.push(`<p><strong>Year:</strong> ${escapeHTML(v.direction)} · ${escapeHTML(v.chakra||v.transition||'Current yearly position')}</p>`);}else partial.push(`<p><strong>Year:</strong> ${escapeHTML(y.reason||'Yearly position unavailable.')}</p>`);}catch(e){partial.push('<p><strong>Year:</strong> Yearly position unavailable.</p>');}
+  if(layers)layers.innerHTML=partial.join('')+'<p class="note">Some layers could not be combined into the full reading. Available layers are shown above; individual wheels remain available.</p>';
+  if(text)text.textContent='A partial reading is shown because one or more cycle calculations could not be completed.';
   console.error('Daily Energy Reading:',readingError);
  }
 }
@@ -2085,13 +2210,13 @@ function updateLongCycleWeather(kind){
  try{record=JSON.parse(KCData.get("kalaChakraBirthImprint")||"null");}catch(e){}
  const title=kind==="jupiter"?"Jupiter 12-year cycle":"Saturn 30-year cycle";
  document.getElementById("weatherWheel").classList.remove("lunar-wheel");
- document.getElementById("weatherWheel").setAttribute("viewBox","-38 -24 576 548");
+ document.getElementById("weatherWheel").setAttribute("viewBox","-38 -24 576 548");document.getElementById("weatherWheel").setAttribute("preserveAspectRatio","xMidYMid meet");
  document.getElementById("moonCaption").style.display="none";
  document.getElementById("currentName").textContent=title;
  if(!record||!record.date||!record.time){
   window.activeCycle="yearly";
   window.selectedWeatherCycle=kind;
-  drawWheel("weatherWheel",0,Array.from({length:12},(_,i)=>`Year ${i+1}`));
+  drawWheel("weatherWheel",0,Array.from({length:12},(_,i)=>`Year ${i+1}`),null,null,kind);
   document.getElementById("currentSub").textContent="The wheel shows the 12-part cycle. Enter and save your Birth Moment to calculate your current position.";
   document.getElementById("currentPoint").textContent="Birth Moment required";
   document.getElementById("nextPoint").textContent="—";
@@ -2110,7 +2235,7 @@ function updateLongCycleWeather(kind){
   document.getElementById("nextPoint").textContent="—";
   return;
  }
- const age=ageAt(birth,now);
+ const age=ageAt(birth,now,birthRecord.zone||"Asia/Kolkata");
  const period=kind==="jupiter"?12:30;
  const elapsed=age.total%period;
  const rawStage=elapsed/period*12;
@@ -2120,7 +2245,7 @@ function updateLongCycleWeather(kind){
  const yearsRemaining=period-elapsed;
  window.activeCycle="yearly";
  window.selectedWeatherCycle=kind;
- drawWheel("weatherWheel",stage/12,Array.from({length:12},(_,i)=>`Year ${i+1}`));
+ drawWheel("weatherWheel",stage/12,Array.from({length:12},(_,i)=>`Year ${i+1}`),null,null,kind);
  document.getElementById("currentSub").textContent=`Calculated from your saved Birth Moment · Current age ${age.years} years${age.fraction?` + ${(age.fraction*12).toFixed(1)} months`:""}`;
  const segmentYears=period/12,segmentIndex=Math.min(11,Math.floor(elapsed/segmentYears));
  const transition=wheelTransitions[segmentIndex],nextTransition=wheelTransitions[(segmentIndex+1)%12];
@@ -2145,7 +2270,7 @@ function renderWeekMapping(){
  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  const chakras=['Muladhara','Swadhisthana','Manipura','Anahata','Vishuddha','Ajna','Sahasrara'];
  const peak=days.indexOf(saved);
- const todayName=days[new Date().getDay()];
+ const todayName=new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:getCurrentCycleTimeZone()}).format(new Date());
  document.getElementById('weekDayMapping').innerHTML=days.slice(1).concat(days[0]).map(day=>{
   const offset=(days.indexOf(day)-peak+7)%7;
   const chakra=chakras[(offset+6)%7];
@@ -2165,11 +2290,17 @@ function updateWeekWeather(){
  document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
  renderWeekMapping();
 }
+function ordinalCycle(value){
+ const n=Math.max(1,Math.floor(Number(value)||1));
+ const mod100=n%100;
+ const suffix=(mod100>=11&&mod100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");
+ return `${n}${suffix}`;
+}
 function renderCombinedWeather(){
  const now=new Date();
  const yearlyNow=yearlyCycleSnapshot(now);
  const rings=[
-  {key:"daily",label:"Day",color:"#df7c83",progress:cycleData.daily.progress(),meta:"6 AM daily anchor"},
+  {key:"daily",label:"Day",color:"#df7c83",progress:cycleData.daily.progress(),meta:"Local sunrise / sunset · 30 variable Muhūrtas"},
   {key:"lunar",label:"Month",color:"#5798d5",progress:lunarCycleProgress(now),meta:"30 Tithis · live lunar position"},
   {key:"yearly",label:"Year",color:"#51b9a5",progress:(yearlyNow.ready?yearlyNow.progress:0),meta:(yearlyNow.ready?"Panchanga-derived yearly position":"Set current Panchanga location")}
  ];
@@ -2178,7 +2309,7 @@ function renderCombinedWeather(){
  if(birthRecord&&birthRecord.date&&birthRecord.time){
   try{
    const birth=makeBirthDate(birthRecord.date,birthRecord.time,birthRecord.zone||"Asia/Kolkata");
-   const age=ageAt(birth,now);
+   const age=ageAt(birth,now,birthRecord.zone||"Asia/Kolkata");
    rings.push({key:"jupiter",label:"Jupiter",color:"#d9a45c",progress:quantizedTwelveStateProgress(age.total,12,6),meta:`12-year cycle · Year ${Math.floor(age.total%12)+1}`});
    rings.push({key:"saturn",label:"Saturn",color:"#9c83d8",progress:quantizedTwelveStateProgress(age.total,30,6),meta:`30-year cycle · Year ${Math.floor(age.total%30)+1}`});
   }catch(e){
@@ -2225,37 +2356,29 @@ function renderCombinedWeather(){
  visibleRings.forEach(ring=>{
   const p=Math.max(0,Math.min(.999999,ring.progress)),a=p*Math.PI*2,ux=-Math.sin(a),uy=Math.cos(a),needleEnd=outerEnd-16;
   const x=cx+ux*needleEnd,y=cy+uy*needleEnd,pointerColor=pointerColors[ring.key]||ring.color;
-  let detail=ring.label.toUpperCase();
-  if(ring.key==="daily")detail+=` · ${now.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}`;
-  if(ring.key==="lunar"){try{const lunarNow=lunarSnapshot(now);detail+=` · TITHI ${lunarNow.tithiNumber}/30 ${lunarNow.tithiName.toUpperCase()}`;}catch(e){detail+=" · TITHI";}}
-  if(ring.key==="yearly")detail+=` · CYCLE ${Math.min(12,Math.floor(p*12)+1)}`;
-  if(ring.key==="jupiter")detail+=` · YEAR ${Math.floor((p*12)%12)+1}`;
-  if(ring.key==="saturn")detail+=` · YEAR ${Math.floor((p*30)%30)+1}`;
-  detail=detail.replace("MONTH","LUNAR");
+  const needleTitle={daily:"DAY",lunar:"MONTH",yearly:"YEAR",jupiter:"JUPITER",saturn:"SATURN"}[ring.key]||ring.label.toUpperCase();
+  let detail="";
+  if(ring.key==="daily")detail=now.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+  if(ring.key==="lunar"){try{const lunarNow=lunarSnapshot(now);detail=`TITHI ${lunarNow.tithiNumber}/30`;}catch(e){detail="TITHI";}}
+  if(ring.key==="yearly")detail=`${ordinalCycle(Math.min(12,Math.floor(p*12)+1)).toUpperCase()} CYCLE`;
+  if(ring.key==="jupiter")detail=`YEAR ${Math.floor((p*12)%12)+1}`;
+  if(ring.key==="saturn")detail=`YEAR ${Math.floor((p*30)%30)+1}`;
   let angle=Math.atan2(uy,ux)*180/Math.PI;if(angle>90||angle< -90)angle+=180;
-  const radians=angle*Math.PI/180,textWidth=Math.max(58,detail.length*5.55),candidates=[145,125,105,85,165,65,55,175];
-  let chosen=null,best=null,bestScore=Infinity;
-  for(const r of candidates){
-   // Crucially, the label centre lies ON its own needle; it moves only along it.
-   const tx=cx+ux*r,ty=cy+uy*r,half=textWidth/2;
-   const corners=[[-half,-9],[half,-9],[half,9],[-half,9]].map(([px,py])=>({x:tx+px*Math.cos(radians)-py*Math.sin(radians),y:ty+px*Math.sin(radians)+py*Math.cos(radians)}));
-   const box={x:Math.min(...corners.map(q=>q.x))-2,y:Math.min(...corners.map(q=>q.y))-2,w:Math.max(...corners.map(q=>q.x))-Math.min(...corners.map(q=>q.x))+4,h:Math.max(...corners.map(q=>q.y))-Math.min(...corners.map(q=>q.y))+4};
-   const inside=corners.every(q=>Math.hypot(q.x-cx,q.y-cy)<outerEnd-5);
-   const labelHits=placedLabels.filter(b=>box.x<b.x+b.w+3&&box.x+box.w+3>b.x&&box.y<b.y+b.h+3&&box.y+box.h+3>b.y).length;
-   const crossingHits=needleSegments.filter(seg=>seg.key!==ring.key&&segmentHitsBox(seg,box)).length;
-   const score=labelHits*100+crossingHits*50+(inside?0:1000)+Math.abs(r-110)*.01;
-   if(score<bestScore){bestScore=score;best={tx,ty,box};}
-   if(inside&&labelHits===0&&crossingHits===0){chosen={tx,ty,box};break;}
-  }
-  chosen=chosen||best;placedLabels.push(chosen.box);
-  needleDrawings.push({ring,x,y,pointerColor,arrowId:arrowIds[ring.key],angle,detail,tx:chosen.tx,ty:chosen.ty,box:chosen.box});
+  const radians=angle*Math.PI/180,textWidth=Math.max(58,(needleTitle.length*6.8)+(detail.length?detail.length*5.9+13:0));
+  // Place the text centre at exactly half the needle length. Its measured
+  // width is centred around that point, leaving equal space on both sides.
+  const labelRadius=needleEnd/2,tx=cx+ux*labelRadius,ty=cy+uy*labelRadius,half=textWidth/2;
+  const corners=[[-half,-9],[half,-9],[half,9],[-half,9]].map(([px,py])=>({x:tx+px*Math.cos(radians)-py*Math.sin(radians),y:ty+px*Math.sin(radians)+py*Math.cos(radians)}));
+  const box={x:Math.min(...corners.map(q=>q.x))-2,y:Math.min(...corners.map(q=>q.y))-2,w:Math.max(...corners.map(q=>q.x))-Math.min(...corners.map(q=>q.x))+4,h:Math.max(...corners.map(q=>q.y))-Math.min(...corners.map(q=>q.y))+4};
+  placedLabels.push(box);
+  needleDrawings.push({ring,x,y,pointerColor,arrowId:arrowIds[ring.key],angle,needleTitle,detail,tx,ty,box});
  });
  // Draw the needles, then remove only the section beneath each needle's own label.
  needleDrawings.forEach(d=>{h+=`<line x1="${cx}" y1="${cy}" x2="${d.x}" y2="${d.y}" stroke="${d.pointerColor}" stroke-width="2.5" stroke-linecap="round" opacity=".92" marker-end="url(#${d.arrowId})"/>`;});
  const intervalInBox=(seg,b)=>{let t0=0,t1=1,dx=seg.x2-seg.x1,dy=seg.y2-seg.y1;const tests=[[-dx,seg.x1-b.x],[dx,b.x+b.w-seg.x1],[-dy,seg.y1-b.y],[dy,b.y+b.h-seg.y1]];for(const [q,r] of tests){if(q===0){if(r<0)return null;continue;}const t=r/q;if(q<0){if(t>t1)return null;if(t>t0)t0=t;}else{if(t<t0)return null;if(t<t1)t1=t;}}return t1>t0?[t0,t1]:null;};
  needleDrawings.forEach(d=>{const hit=intervalInBox({x1:cx,y1:cy,x2:d.x,y2:d.y},d.box);if(!hit)return;const [t0,t1]=hit,dx=d.x-cx,dy=d.y-cy,x1=cx+dx*t0,y1=cy+dy*t0,x2=cx+dx*t1,y2=cy+dy*t1,knockoutColor=document.body.dataset.theme==="kala"?"#f3f0e9":"#071725";h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${knockoutColor}" stroke-width="5.2" stroke-linecap="round"/>`;});
  needleDrawings.forEach(d=>{
-  h+=`<text x="${d.tx}" y="${d.ty}" transform="rotate(${d.angle} ${d.tx} ${d.ty})" fill="${d.pointerColor}" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" font-style="normal" text-anchor="middle" dominant-baseline="middle" letter-spacing="0">${d.detail}</text>`;
+  h+=`<text x="${d.tx}" y="${d.ty}" transform="rotate(${d.angle} ${d.tx} ${d.ty})" fill="${d.pointerColor}" font-family="Arial, sans-serif" font-size="11.5" font-style="normal" text-anchor="middle" dominant-baseline="middle" letter-spacing="0"><tspan font-weight="800">${d.needleTitle}</tspan>${d.detail?`<tspan font-weight="500"> · ${d.detail}</tspan>`:""}</text>`;
  });
  h+=`<circle cx="${cx}" cy="${cy}" r="31" fill="url(#combinedCore)" stroke="#b7cbd8" stroke-width="1.2"/><text x="${cx}" y="${cy-5}" fill="#ffe0ad" font-size="9" font-weight="800" text-anchor="middle">KĀLA</text><text x="${cx}" y="${cy+6}" fill="#e1edf5" font-size="9" font-weight="700" text-anchor="middle">CHAKRA</text><text x="${cx}" y="${cy+17}" fill="#c9d8e2" font-size="5.5" text-anchor="middle">ONE ENERGY FIELD</text>`;
  svg.innerHTML=h;
@@ -2306,21 +2429,25 @@ function updateWeather(){
  const now=new Date();
  const yearlySnap=selected==="yearly"?yearlyCycleSnapshot(now):null;
  if(selected==="yearly"&&!yearlySnap.ready){const needsLocation=yearlySnap.reason.startsWith("Select a Panchanga location");document.getElementById("currentName").textContent=needsLocation?"Yearly Panchanga location required":"Yearly calculation unavailable";document.getElementById("currentSub").textContent=yearlySnap.reason;document.getElementById("currentPoint").textContent=needsLocation?"Set current location in Birth Moment":"Calculation needs verification";document.getElementById("nextPoint").textContent="—";document.getElementById("weatherTheory").innerHTML=`<p>${yearlySnap.reason}</p><p>The old fixed 2026–27 schedule is no longer used as a fallback.</p>`;document.getElementById("weatherDescription").style.display="block";document.getElementById("weatherTables").style.display="none";return;}
- const d=cycleData[selected],p=selected==="yearly"?yearlySnap.progress:d.progress(),i=selected==="yearly"?yearlySnap.index:d.current();window.activeCycle=selected;
- if(selected==="lunar") drawLunarWheel(new Date()); else {document.getElementById("weatherWheel").classList.remove("lunar-wheel");document.getElementById("weatherWheel").setAttribute("viewBox","0 0 360 360");drawWheel("weatherWheel",p,d.labels);}
+ let dailySnap=null;
+ if(selected==="daily"){
+  try{const loc=panchangaConfig();if(!loc)throw new Error("Set your current location to calculate the local solar day.");dailySnap=solarDaySnapshot(now,loc);}
+  catch(error){document.getElementById("currentName").textContent="Daily solar calculation unavailable";document.getElementById("currentSub").textContent=error.message;document.getElementById("currentPoint").textContent="Location or sunrise/sunset unavailable";document.getElementById("nextPoint").textContent="—";document.getElementById("weatherWheel").innerHTML="";document.getElementById("weatherTheory").innerHTML=`<p>${escapeHTML(error.message)}</p>`;document.getElementById("weatherDescription").style.display="block";return;}
+ }
+ const d=cycleData[selected],p=selected==="yearly"?yearlySnap.progress:(dailySnap?dailySnap.progress:d.progress()),i=selected==="yearly"?yearlySnap.index:(dailySnap?dailySnap.index:d.current());window.activeCycle=selected;
+ if(selected==="lunar") drawLunarWheel(new Date()); else {document.getElementById("weatherWheel").classList.remove("lunar-wheel");drawWheel("weatherWheel",p,d.labels,null,dailySnap,selected==="daily"?"day":selected==="yearly"?"year":selected);}
  const dateText=now.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:getCurrentCycleTimeZone()});
  const timeText=now.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",timeZone:getCurrentCycleTimeZone()});
  document.getElementById("currentName").textContent=d.title;
  if(selected!=="lunar")document.getElementById("moonCaption").style.display="none";
- document.getElementById("currentSub").textContent=selected==="daily"?"Live local-time position":selected==="lunar"?"Live astronomical lunar position · geocentric elongation":`Current yearly wheel position · Cycle ${i+1}`;
+ document.getElementById("currentSub").textContent=selected==="daily"?`${solarTimesCaption(dailySnap,dailySnap.location.zone)} · Live local solar position`:selected==="lunar"?"Live astronomical lunar position · geocentric elongation":`Current yearly wheel position · Cycle ${i+1}`;
  let currentText=d.labels[i]||"—";
  if(selected==="daily"){
-  const mins=(currentLocalMinutes(now)+1440-360)%1440;
-  const seg=Math.min(11,Math.floor(mins/120)),startMinutes=(6*60+seg*120)%1440,endMinutes=(startMinutes+120)%1440;
-  const clock=m=>{const h=Math.floor(m/60)%24,mm=m%60;return `${h%12||12}:${String(Math.floor(mm)).padStart(2,"0")} ${h<12?"AM":"PM"}`;};
-  const tr=wheelTransitions[seg],nt=wheelTransitions[(seg+1)%12];
-  const nowLabel=now.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:getCurrentCycleTimeZone()});
-  setPointCards(pointMarkup(tr.direction,tr.from,tr.to,`(${clock(startMinutes)} to ${clock(endMinutes)})`,`Time: ${nowLabel}`),pointMarkup(nt.direction,nt.from,nt.to,`(${clock(endMinutes)} to ${clock((endMinutes+120)%1440)})`));
+  const solar=dailySnap,loc=solar.location;
+  const seg=solar.index,tr=wheelTransitions[seg],nt=wheelTransitions[(seg+1)%12];
+  const range=`${solarClock(solar.start,loc.zone)} – ${solarClock(solar.end,loc.zone)}`;
+  const nowLabel=now.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:loc.zone});
+  setPointCards(pointMarkup(tr.direction,tr.from,tr.to,range,`${solar.phase==="day"?"Daylight":"Night"} · ${loc.label} · ${nowLabel}`),pointMarkup(nt.direction,nt.from,nt.to,`Next boundary ${solarClock(solar.nextTransition,loc.zone)}`,`Local solar interval · ${loc.zone}`));
  }else if(selected==="lunar"){
   const snap=lunarSnapshot(now),idx=snap.stateIndex,tr=wheelTransitions[idx],nt=wheelTransitions[(idx+1)%12];
   const stateStart=findLunarBoundary(now,idx*2.5,-1),stateEnd=findLunarBoundary(now,(idx+1)*2.5,1);
@@ -2536,14 +2663,21 @@ function lunarIntervalsForYear(start,end){
  bounds.push(new Date(end));
  return bounds.slice(0,-1).map((a,i)=>({start:a,end:bounds[i+1]}));
 }
-function ageAt(birth,now=new Date()){
- let years=now.getFullYear()-birth.getFullYear();
- const anniversary=new Date(now.getFullYear(),birth.getMonth(),birth.getDate(),birth.getHours(),birth.getMinutes());
+function zonedDateTimeParts(instant,zone){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(instant).map(x=>[x.type,x.value]));
+ return {year:+parts.year,month:+parts.month,day:+parts.day,hour:+parts.hour,minute:+parts.minute};
+}
+function ageAt(birth,now=new Date(),zone="Asia/Kolkata"){
+ // Birth is an absolute instant. Its anniversary is evaluated in the
+ // recorded birth-place timezone, never the browser's timezone.
+ const born=zonedDateTimeParts(birth,zone),current=zonedDateTimeParts(now,zone);
+ let years=current.year-born.year;
+ const anniversary=makeBirthDate(`${current.year}-${String(born.month).padStart(2,"0")}-${String(born.day).padStart(2,"0")}`,`${String(born.hour).padStart(2,"0")}:${String(born.minute).padStart(2,"0")}`,zone);
  if(now<anniversary)years--;
- const prev=new Date(birth.getFullYear()+years,birth.getMonth(),birth.getDate(),birth.getHours(),birth.getMinutes());
- const next=new Date(birth.getFullYear()+years+1,birth.getMonth(),birth.getDate(),birth.getHours(),birth.getMinutes());
+ const prev=makeBirthDate(`${born.year+years}-${String(born.month).padStart(2,"0")}-${String(born.day).padStart(2,"0")}`,`${String(born.hour).padStart(2,"0")}:${String(born.minute).padStart(2,"0")}`,zone);
+ const next=makeBirthDate(`${born.year+years+1}-${String(born.month).padStart(2,"0")}-${String(born.day).padStart(2,"0")}`,`${String(born.hour).padStart(2,"0")}:${String(born.minute).padStart(2,"0")}`,zone);
  const fraction=Math.max(0,Math.min(1,(now-prev)/(next-prev)));
- return {years, fraction, total:years+fraction};
+ return {years,fraction,total:years+fraction};
 }
 function makeBirthDate(dateStr,timeStr,zone){
  // Convert the entered wall-clock time in the selected IANA zone to UTC.
@@ -2562,8 +2696,8 @@ function wheelMini(title,symbol,stage,detail,color){
  let ticks='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2,ix=cx-40*Math.sin(a),iy=cy+40*Math.cos(a),ox=cx-48*Math.sin(a),oy=cy+48*Math.cos(a);ticks+=`<line x1="${ix}" y1="${iy}" x2="${ox}" y2="${oy}" stroke="#8298a8" stroke-width="1"/>`;}
  return `<div class="mini"><div class="symbol">${symbol}</div><b>${title}</b><svg viewBox="0 0 140 140" role="img" aria-label="${title}: ${detail}"><circle cx="70" cy="70" r="48" fill="#071725" stroke="#7890a0"/><circle cx="70" cy="70" r="33" fill="none" stroke="#29485c"/>${ticks}<circle cx="70" cy="70" r="5" fill="${color}"/><line x1="70" y1="70" x2="${x}" y2="${y}" stroke="#ffe2a8" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="5" fill="${color}" stroke="#fff" stroke-width="1.2"/><text x="70" y="74" text-anchor="middle" fill="#f5d49b" font-size="9">${Math.floor(stage)+1}/12</text></svg><small>${detail}</small></div>`;
 }
-function yearlyStageAt(birth){
- const snapshot=yearlyCycleSnapshot(birth);
+function yearlyStageAt(birth,locationOverride=null){
+ const snapshot=yearlyCycleSnapshot(birth,locationOverride);
  if(!snapshot.ready)throw new Error(snapshot.reason||"Panchanga location is required for the yearly birth imprint.");
  return {stage:snapshot.progress*12,cycle:snapshot.cycle,anchor:snapshot.model.anchor,quality:"Panchanga-derived Maha Shivaratri and New Moon anchor"};
 }
@@ -2579,7 +2713,7 @@ function stageDescription(stage){
  const direction=idx===6?"Turning point · Sahasrara":idx<6?"Ascending":"Descending";
  return {idx,name,direction,within:frac};
 }
-function renderBirthWheel(svgId,cycle,stage,labels,birthDate){
+function renderBirthWheel(svgId,cycle,stage,labels,birthDate,solarLocation=null){
  window.activeCycle=cycle;
  if(cycle==="lunar")drawLunarWheel(birthDate,svgId,stage*2.5);
  else {
@@ -2588,7 +2722,8 @@ function renderBirthWheel(svgId,cycle,stage,labels,birthDate){
    const zone=document.getElementById("birthZone").value.trim()||"Asia/Kolkata";
    localTime=new Intl.DateTimeFormat("en-IN",{timeZone:zone,hour:"numeric",minute:"2-digit",hour12:true}).format(birthDate);
   }
-  drawWheel(svgId,stage/12,labels||Array.from({length:12},(_,i)=>`State ${i+1}`),localTime);
+  const solar=cycle==="daily"&&birthDate&&solarLocation?solarDaySnapshot(birthDate,solarLocation):null;
+  drawWheel(svgId,stage/12,labels||Array.from({length:12},(_,i)=>`State ${i+1}`),localTime,solar);
  }
 }
 function setBirthPage(which){
@@ -2597,6 +2732,118 @@ function setBirthPage(which){
 }
 document.querySelectorAll('.birth-chip').forEach(b=>b.addEventListener('click',()=>setBirthPage(b.dataset.birthview)));
 let savedBirthConfiguration=null;
+
+
+function parseDateEntry(value){
+ const v=String(value||"").trim();
+ let y,m,d,match;
+ if((match=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))){d=+match[1];m=+match[2];y=+match[3];}
+ else if((match=v.match(/^(\d{4})-(\d{2})-(\d{2})$/))){y=+match[1];m=+match[2];d=+match[3];}
+ else {
+  const digits=v.replace(/\D/g,"");
+  if(!/^\d{8}$/.test(digits))return null;
+  d=+digits.slice(0,2);m=+digits.slice(2,4);y=+digits.slice(4,8);
+ }
+ const check=new Date(Date.UTC(y,m-1,d));
+ if(check.getUTCFullYear()!==y||check.getUTCMonth()!==m-1||check.getUTCDate()!==d)return null;
+ return `${String(y).padStart(4,"0")}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+function parseTimeEntry(value){
+ const v=String(value||"").trim().toLowerCase().replace(/\s+/g,"");
+ if(!v)return null;
+ let h,m,ap,match;
+ if((match=v.match(/^(\d{1,2}):?(\d{2})(a|p|am|pm)$/))){
+  h=+match[1];m=+match[2];ap=match[3][0];
+ }else if((match=v.match(/^(\d{1,2})(a|p|am|pm)$/))){
+  h=+match[1];m=0;ap=match[2][0];
+ }else if((match=v.match(/^(\d{1,2}):(\d{2})$/))){
+  // A 24-hour value is accepted only when no AM/PM suffix is supplied.
+  h=+match[1];m=+match[2];
+  if(h>23||m>59)return null;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+ }else return null;
+ if(h<1||h>12||m>59)return null;
+ h=(h%12)+(ap==="p"?12:0);
+ return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+}
+function displayDateEntry(iso){
+ const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ return m?`${m[3]}/${m[2]}/${m[1]}`:String(iso||"");
+}
+function displayTimeEntry(value){
+ const t=parseTimeEntry(value);
+ if(!t)return String(value||"");
+ const [hh,mm]=t.split(":").map(Number),ap=hh>=12?"PM":"AM",h=hh%12||12;
+ return `${String(h).padStart(2,"0")}:${String(mm).padStart(2,"0")} ${ap}`;
+}
+function formatDateDigits(value){
+ const digits=String(value||"").replace(/\D/g,"").slice(0,8);
+ if(digits.length!==8)return String(value||"");
+ return `${digits.slice(0,2)}/${digits.slice(2,4)}/${digits.slice(4,8)}`;
+}
+function normalizeDateTimeInput(input,kind){
+ if(!input)return;
+ const raw=input.value.trim();
+ if(!raw)return;
+ if(kind==="date"){
+  const parsed=parseDateEntry(raw);
+  if(parsed)input.value=displayDateEntry(parsed);
+ }else{
+  const parsed=parseTimeEntry(raw);
+  if(parsed)input.value=displayTimeEntry(parsed);
+ }
+}
+function liveFormatDateDigits(value){
+ const digits=String(value||"").replace(/\D/g,"").slice(0,8);
+ if(digits.length<=2)return digits;
+ if(digits.length<=4)return `${digits.slice(0,2)}/${digits.slice(2)}`;
+ return `${digits.slice(0,2)}/${digits.slice(2,4)}/${digits.slice(4)}`;
+}
+function liveFormatTimeEntry(value){
+ const raw=String(value||"").trim().toLowerCase();
+ const suffix=(raw.match(/[ap]/)||[])[0]||"";
+ const digits=raw.replace(/[^0-9]/g,"").slice(0,4);
+ if(!digits)return suffix.toUpperCase();
+ let formatted="";
+ if(digits.length===1)formatted=`0${digits}:`;
+ else if(digits.length===2)formatted=`${digits}:`;
+ else if(digits.length===3)formatted=`${digits.slice(0,2)}:${digits.slice(2)}`;
+ else formatted=`${digits.slice(0,2)}:${digits.slice(2,4)}`;
+ return formatted+(suffix?(suffix==="a"?" AM":" PM"):"");
+}
+function installSmartDateTimeInputs(){
+ [["birthDate","date"],["deathDate","date"],["birthTime","time"],["deathTime","time"]].forEach(([id,kind])=>{
+  const input=document.getElementById(id);if(!input)return;
+  input.addEventListener("blur",()=>normalizeDateTimeInput(input,kind));
+  input.addEventListener("input",()=>{
+   const fallback=document.getElementById(id+"PickerFallback");
+   if(fallback)fallback.hidden=true;
+   const start=input.selectionStart??input.value.length;
+   const before=input.value;
+   const formatted=kind==="date"?liveFormatDateDigits(before):liveFormatTimeEntry(before);
+   if(formatted!==before){input.value=formatted;const delta=formatted.length-before.length;try{input.setSelectionRange(Math.max(0,start+delta),Math.max(0,start+delta));}catch(e){}}
+  });
+ });
+}
+function revealDateTimeFallback(id){
+ const fallback=document.getElementById(id+"PickerFallback");
+ if(fallback)fallback.hidden=false;
+}
+function toggleNativeDatePicker(id,kind){
+ const input=document.getElementById(id);if(!input)return;
+ const current=input.value;
+ input.type=kind;
+ if(kind==="date"){const parsed=parseDateEntry(current);input.value=parsed||"";}
+ else {const parsed=parseTimeEntry(current);input.value=parsed||"";}
+ input.focus();
+ try{if(typeof input.showPicker==="function")input.showPicker();}catch(e){}
+ input.addEventListener("change",function restore(){
+  const chosen=input.value;
+  input.type="text";
+  input.value=kind==="date"?displayDateEntry(chosen):displayTimeEntry(chosen);
+  input.removeEventListener("change",restore);
+ });
+}
 
 async function withSubmitProgress(button,status,message,work){
  const original=button.dataset.originalLabel||button.textContent.trim();
@@ -2619,42 +2866,58 @@ async function withSubmitProgress(button,status,message,work){
 }
 
 async function calcBirthImprintCore(){
- const dateStr=document.getElementById('birthDate').value,timeStr=document.getElementById('birthTime').value,place=document.getElementById('birthPlace').value.trim(),zone=document.getElementById('birthZone').value.trim()||Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const dateRaw=document.getElementById('birthDate').value,timeRaw=document.getElementById('birthTime').value,place=document.getElementById('birthPlace').value.trim(),zone=document.getElementById('birthZone').value.trim()||Intl.DateTimeFormat().resolvedOptions().timeZone;
  const status=document.getElementById('birthStatus');
- if(!dateStr||!timeStr||!place){status.textContent='Please enter date, time and birthplace.';return;}
+ const dateStr=parseDateEntry(dateRaw),timeStr=parseTimeEntry(timeRaw);
+ if(!dateRaw||!timeRaw||!place){status.textContent='Please enter date (DD/MM/YYYY), time (HH:MM AM/PM) and birthplace.';return;}
+ if(!dateStr){status.textContent='Date not recognised. Enter the date as DD/MM/YYYY, for example 18/11/1984.';revealDateTimeFallback('birthDate');return;}
+ if(!timeStr){status.textContent='Time not recognised. Enter HH:MM followed by A or P, for example 05:55P.';revealDateTimeFallback('birthTime');return;}
  let birth;
  try{birth=makeBirthDate(dateStr,timeStr,zone);new Intl.DateTimeFormat('en',{timeZone:zone}).format(birth);}
  catch(e){status.textContent='Please enter a valid IANA time zone, such as Asia/Kolkata or Europe/London.';return;}
  if(Number.isNaN(birth.getTime())||birth>new Date()){status.textContent='Please enter a valid birth date and time in the past.';return;}
 
- // Save the Birth Moment before optional astronomy/Panchanga calculations.
- const record={date:dateStr,time:timeStr,place,zone};
+ // Resolve the birthplace independently and persist its coordinates/timezone.
+ let birthLocation;
+ try{birthLocation=await resolvePlaceRecord(place);}catch(error){
+  const localFile=location.protocol==="file:";
+  status.textContent=localFile
+   ? `This standalone file is opened directly from disk. Chrome may block its location lookup. Please open it through a local web server or test the hosted PWA. Details: ${error.message}`
+   : `Could not resolve birthplace: ${error.message}`;
+  return;
+ }
+ const resolvedZone=birthLocation.zone;
+ try{birth=makeBirthDate(dateStr,timeStr,resolvedZone);new Intl.DateTimeFormat('en',{timeZone:resolvedZone}).format(birth);}catch(e){status.textContent='The resolved birthplace timezone could not be applied to this Birth Moment.';return;}
+ document.getElementById('birthZone').value=resolvedZone;
+ // Save the Birth Moment before optional Panchanga calculations.
+ const record={date:dateStr,time:timeStr,place,zone:resolvedZone,lat:birthLocation.lat,lon:birthLocation.lon,locationLabel:birthLocation.label};
  if(!KCData.set('kalaChakraBirthImprint',JSON.stringify(record))){
   status.textContent='Birth details are valid, but this browser blocked saving. Allow On-device site data and press Enter Birth Moment again.';
   return;
  }
- const age=ageAt(birth,new Date());
- const localParts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(birth);
+ const age=ageAt(birth,new Date(),resolvedZone);
+ const solarBirth=solarDaySnapshot(birth,birthLocation);
+ const localParts=new Intl.DateTimeFormat('en-GB',{timeZone:resolvedZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(birth);
  const lp=Object.fromEntries(localParts.map(x=>[x.type,x.value]));
- const minutes=+lp.hour*60 + +lp.minute,dayStage=((minutes-360+1440)%1440)/120;
+ const dayStage=solarBirth.stage;
  const elong=moonSunElongation(birth),lunarStage=elong/30;
  let yearInfo=null,yearStage=null,yearNow=null,yearError=null;
  try{yearInfo=yearlyStageAt(birth);yearStage=yearInfo.stage;yearNow=stageDescription(yearStage);}
  catch(error){yearError=error.message||'Yearly Panchanga calculation is temporarily unavailable.';}
  const dayNow=stageDescription(dayStage),monthNow=stageDescription(lunarStage);
- const localBirth=new Intl.DateTimeFormat('en-IN',{dateStyle:'long',timeStyle:'short',timeZone:zone}).format(birth);
- document.getElementById('birthSummary').innerHTML=`<div class="birth-result-title">Birth Imprint · ${place}</div><div class="birth-summary-line"><b>Birth moment:</b> ${localBirth} (${zone})</div><div class="birth-summary-line"><b>Age:</b> ${age.years} years${age.fraction?` + ${(age.fraction*12).toFixed(1)} months`:''}</div>`;
- const labels=Array.from({length:12},(_,i)=>i===6?'6 PM':i<6?`${6+i*2} ${i<3?'AM':'PM'}`:`${(6+(i-6)*2)%12||12} ${i<9?'PM':'AM'}`);
- renderBirthWheel('birthDayWheel','daily',dayStage,labels,birth);
+ const localBirth=new Intl.DateTimeFormat('en-IN',{dateStyle:'long',timeStyle:'short',timeZone:resolvedZone}).format(birth);
+ document.getElementById('birthSummary').innerHTML=`<div class="birth-result-title">Birth Imprint · ${escapeHTML(place)}</div><div class="birth-summary-line"><b>Birth moment:</b> ${localBirth} (${resolvedZone})</div><div class="birth-summary-line"><b>Age:</b> ${age.years} years${age.fraction?` + ${(age.fraction*12).toFixed(1)} months`:''}</div>`;
+ const labels=["Sunrise","Day 2","Day 3","Day 4","Day 5","Day 6","Sunset","Night 2","Night 3","Night 4","Night 5","Night 6"];
+ renderBirthWheel('birthDayWheel','daily',dayStage,labels,birth,birthLocation);
  renderBirthWheel('birthMonthWheel','lunar',lunarStage,null,birth);
- document.getElementById('birthDayStatus').textContent=`${dayNow.name} · ${dayNow.direction} · ${lp.hour}:${lp.minute} local birth time`;
+ document.getElementById('birthDayStatus').textContent=`${dayNow.name} · ${dayNow.direction} · ${lp.hour}:${lp.minute} local birth time · ${solarTimesCaption(solarBirth,resolvedZone)}`;
  document.getElementById('birthMonthStatus').textContent=`${monthNow.name} · ${monthNow.direction} · ${elong.toFixed(1)}° Moon–Sun elongation`;
- document.getElementById('birthDayText').innerHTML=`<h3>Day cycle at birth</h3><p>The birth moment falls in <strong>${dayNow.name}</strong>, in the ${dayNow.direction} movement. The daily wheel begins at 6 AM, reaches its Sahasrara point at 6 PM, then moves through Descending towards the next 6 AM.</p>`;
+ document.getElementById('birthDayText').innerHTML=`<h3>Day cycle at birth</h3><p>The birth moment falls in <strong>${dayNow.name}</strong>, in the ${dayNow.direction} movement. The local solar wheel begins at sunrise, reaches its Sahasrara turning point at sunset, then descends through the night towards the next sunrise.</p>`;
  document.getElementById('birthMonthText').innerHTML=`<h3>Lunar cycle at birth</h3><p>The Moon–Sun angular separation places the birth moment in <strong>${monthNow.name}</strong>, in the ${monthNow.direction} movement. The wheel records the lunar phase configuration at birth.</p>`;
  if(yearInfo){
-  renderBirthWheel('birthYearWheel','yearly',yearStage,Array.from({length:12},(_,i)=>`Cycle ${i+1}`),birth);
-  document.getElementById('birthYearStatus').textContent=`${yearNow.name} · ${yearNow.direction} · Cycle ${yearInfo.cycle} · Panchanga-derived annual anchor`;
-  document.getElementById('birthYearText').innerHTML=`<h3>Yearly cycle at birth</h3><p>The birth moment maps to <strong>${yearNow.name}</strong>, in the ${yearNow.direction} movement, within Cycle ${yearInfo.cycle}. The yearly position uses the selected Panchanga location and the exact New Moon boundary following Maha Shivaratri.</p>`;
+  renderBirthWheel('birthYearWheel','yearly',yearStage,Array.from({length:12},(_,i)=>`${ordinalCycle(i+1)} Cycle`),birth);
+  document.getElementById('birthYearStatus').textContent=`${yearNow.name} · ${yearNow.direction} · ${ordinalCycle(yearInfo.cycle)} cycle · Panchanga-derived annual anchor`;
+  document.getElementById('birthYearText').innerHTML=`<h3>Yearly cycle at birth</h3><p>The birth moment maps to <strong>${yearNow.name}</strong>, in the ${yearNow.direction} movement, within the ${ordinalCycle(yearInfo.cycle)} cycle. The yearly position uses the selected Panchanga location and the exact New Moon boundary following Maha Shivaratri.</p>`;
  }else{
   document.getElementById('birthYearStatus').textContent='Yearly imprint pending Panchanga validation.';
   document.getElementById('birthYearText').innerHTML=`<h3>Yearly cycle at birth</h3><p>Your Birth Moment is saved. The yearly position could not yet be calculated: <strong>${yearError}</strong> Your saved Birth Moment and Jupiter/Saturn calculations remain available.</p>`;
@@ -2667,7 +2930,7 @@ async function calcBirthImprintCore(){
   const ix=Math.min(11,Math.floor(((stage%12)+12)%12)),direction=ix===6?'Turning point':ix<6?'Ascending':'Descending',movement=ix===6?'Sahasrara':`${names[ix]} to ${next[ix]}`;
   return `<tr><th scope="row">${cycle}</th><td><strong>${direction}</strong><span>${movement}</span><small>${marker}</small></td></tr>`;
  }).join('')+`</tbody></table>`;
- savedBirthConfiguration={date:dateStr,time:timeStr,place,zone,stages:{daily:dayStage,lunar:lunarStage,yearly:yearStage},states:{daily:dayNow,lunar:monthNow,yearly:yearNow}};
+ savedBirthConfiguration={date:dateStr,time:timeStr,place,zone:resolvedZone,lat:birthLocation.lat,lon:birthLocation.lon,locationLabel:birthLocation.label,stages:{daily:dayStage,lunar:lunarStage,yearly:yearStage},states:{daily:dayNow,lunar:monthNow,yearly:yearNow}};
  document.getElementById('birthCycleDiagram').innerHTML='';
  document.getElementById('birthImprintText').innerHTML=`<h3>Five starting points, one birth imprint</h3><p>The Day and Lunar rows record the natural-cycle positions at the exact moment of birth. The Year row is calculated separately using the selected Panchanga location. Jupiter and Saturn are personal long-cycle starting points: both begin at <strong>Muladhara · Turning point</strong>, and their wheels in Energy Weather show how those cycles progress with age.</p><p><strong>The imprint is a snapshot, not a reset.</strong> The natural cycles continue independently.</p>`;
  document.getElementById('birthResults').style.display='block';setBirthPage('day');
@@ -2677,7 +2940,13 @@ async function calcBirthImprintCore(){
 async function calcBirthImprint(){
  const button=document.getElementById('saveBirth');
  const status=document.getElementById('birthStatus');
- return withSubmitProgress(button,status,'Saving Birth Moment…',()=>calcBirthImprintCore());
+ try{
+  return await withSubmitProgress(button,status,'Saving Birth Moment…',()=>calcBirthImprintCore());
+ }catch(error){
+  console.error('Birth Moment calculation failed:',error);
+  status.textContent=`Birth Moment could not be completed: ${error?.message||String(error)}. Your entered details have been retained; please try again.`;
+  return false;
+ }
 }
 
 function currentCycleStage(key){
@@ -2713,7 +2982,7 @@ function renderEnergyAlignment(){
  }).join('');
 }
 document.getElementById('saveBirth').addEventListener('click',calcBirthImprint);
-try{const saved=JSON.parse(KCData.get('kalaChakraBirthImprint')||'null');if(saved){document.getElementById('birthDate').value=saved.date||'';document.getElementById('birthTime').value=saved.time||'';document.getElementById('birthPlace').value=saved.place||'';document.getElementById('birthZone').value=saved.zone||'Asia/Kolkata';}}catch(e){}
+try{const saved=JSON.parse(KCData.get('kalaChakraBirthImprint')||'null');if(saved){document.getElementById('birthDate').value=displayDateEntry(saved.date||'');document.getElementById('birthTime').value=displayTimeEntry(saved.time||'');document.getElementById('birthPlace').value=saved.place||'';document.getElementById('birthZone').value=saved.zone||'Asia/Kolkata';}}catch(e){}
 
 let startX=0,startY=0;const wheel=document.querySelector(".wheel-card");
 wheel.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
@@ -2730,12 +2999,12 @@ async function geocodePanchangaPlace(){
  status.textContent="Finding your city and local time zone…";
  try{
   const url=`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&q=${encodeURIComponent(place)}`;
-  const response=await fetch(url,{headers:{"Accept":"application/json"}});
+  const response=await fetchWithTimeout(url,{headers:{"Accept":"application/json"}});
   if(!response.ok)throw new Error(`Place lookup returned ${response.status}.`);
   const results=await response.json();
   if(!results.length)throw new Error("Location not found. Try adding the state and country.");
   const result=results[0],lat=Number(result.lat),lon=Number(result.lon);
-  const tzResponse=await fetch(`https://timeapi.io/api/TimeZone/coordinate?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}`);
+  const tzResponse=await fetchWithTimeout(`https://timeapi.io/api/TimeZone/coordinate?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}`);
   if(!tzResponse.ok)throw new Error(`Time-zone lookup returned ${tzResponse.status}.`);
   const tzData=await tzResponse.json(),zone=tzData.timeZone||tzData.timezone||tzData.ianaTimeId;
   if(!zone)throw new Error("The time-zone service did not return an IANA time zone.");
@@ -2746,9 +3015,16 @@ async function geocodePanchangaPlace(){
   yearlyModelCache.clear();yearlyAnchorCache.clear();lunarNodeCache.clear();
   document.getElementById("panchangaLat").value=String(lat);document.getElementById("panchangaLon").value=String(lon);document.getElementById("panchangaZone").value=zone;document.getElementById("panchangaPlace").value=label;
   status.textContent=`Current location saved: ${label} · ${zone}. Coordinates were resolved automatically.`;
-  renderCombinedWeather();renderDailyWeatherReading();if(selected==="yearly")updateWeather();
+  try{
+   renderCombinedWeather();
+   renderDailyWeatherReading();
+   if(selected==="yearly")updateWeather();
+  }catch(renderError){
+   console.error("Location saved, but a weather panel could not refresh:",renderError);
+   status.textContent=`Current location saved: ${label} · ${zone}. One display panel could not refresh; switch tabs or reload to redraw it.`;
+  }
   const draft=JSON.parse(KCData.get("kalaChakraBirthDraft")||"null");
-  if(draft){document.getElementById("birthDate").value=draft.date||"";document.getElementById("birthTime").value=draft.time||"";document.getElementById("birthPlace").value=draft.place||"";document.getElementById("birthZone").value=draft.zone||"Asia/Kolkata";KCData.remove("kalaChakraBirthDraft");await calcBirthImprint();}
+  if(draft){document.getElementById("birthDate").value=displayDateEntry(draft.date||"");document.getElementById("birthTime").value=displayTimeEntry(draft.time||"");document.getElementById("birthPlace").value=draft.place||"";document.getElementById("birthZone").value=draft.zone||"Asia/Kolkata";KCData.remove("kalaChakraBirthDraft");await calcBirthImprint();}
   return true;
  }catch(error){status.textContent=`Could not save this location: ${error.message}. Check the city, state and country, then try again.`;return false;}
 }
@@ -2774,15 +3050,11 @@ setInterval(()=>{const activeWeatherTab=document.querySelector(".weather-tabs .c
 
 
 function calendarAgeBetween(birthDate, deathDate){
- const b=new Date(birthDate+"T12:00:00"),d=new Date(deathDate+"T12:00:00");
- if(Number.isNaN(b.getTime())||Number.isNaN(d.getTime())||d<b)return null;
- let years=d.getFullYear()-b.getFullYear();
- let months=d.getMonth()-b.getMonth();
- let days=d.getDate()-b.getDate();
- if(days<0){
-  const daysInPreviousMonth=new Date(d.getFullYear(),d.getMonth(),0).getDate();
-  days+=daysInPreviousMonth;months--;
- }
+ const [by,bm,bd]=birthDate.split("-").map(Number),[dy,dm,dd]=deathDate.split("-").map(Number);
+ const b=Date.UTC(by,bm-1,bd),d=Date.UTC(dy,dm-1,dd);
+ if(!Number.isFinite(b)||!Number.isFinite(d)||d<b)return null;
+ let years=dy-by,months=dm-bm,days=dd-bd;
+ if(days<0){days+=new Date(Date.UTC(dy,dm-1,0)).getUTCDate();months--;}
  if(months<0){months+=12;years--;}
  return {years,months,days};
 }
@@ -2818,7 +3090,7 @@ function annualBoundaryAfter(anchor,count){
 function personalDeathMoment(saved){
  if(!saved||!saved.date)return null;
  let birthRecord=null;try{birthRecord=JSON.parse(KCData.get("kalaChakraBirthImprint")||"null");}catch(e){}
- const zone=(birthRecord&&birthRecord.zone)||panchangaConfig()?.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
+ const zone=saved.zone||(birthRecord&&birthRecord.zone)||panchangaConfig()?.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
  return makeBirthDate(saved.date,saved.time||"12:00",zone);
 }
 function formatKcDate(date){
@@ -2910,7 +3182,7 @@ function renderCompressionDateRanges(saved){
  }
  let birthRecord=null;
  try{birthRecord=JSON.parse(KCData.get("kalaChakraBirthImprint")||"null");}catch(e){}
- const zone=(birthRecord&&birthRecord.zone)||panchangaConfig()?.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
+ const zone=saved.zone||(birthRecord&&birthRecord.zone)||panchangaConfig()?.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
  const deathMoment=personalDeathMoment(saved);
  let firstStart,secondStart;try{firstStart=nextAnnualKcAnchor(deathMoment);secondStart=annualBoundaryAfter(firstStart,12);}catch(error){ids.forEach(x=>x.textContent=error.message);return;}
  const secondEnd=addKcYears(secondStart,1);
@@ -2949,7 +3221,7 @@ function updateAlgorithmPersonal(saved){
  try{birthRecord=JSON.parse(KCData.get("kalaChakraBirthImprint")||"null");}catch(e){}
  const deathDate=saved.date;
  const deathMoment=personalDeathMoment(saved);
- const zone=(birthRecord&&birthRecord.zone)||panchangaConfig()?.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
+ const zone=saved.zone||(birthRecord&&birthRecord.zone)||panchangaConfig()?.zone||Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata";
  renderFirstCompression(saved);
  renderSecondCompression(saved);
  renderCompressionDateRanges(saved);
@@ -2967,27 +3239,34 @@ function updateAlgorithmPersonal(saved){
   "The algorithm uses the span between birth and the Death Moment as the lived arc that forms the outer arms of the vortex.";
  document.getElementById("algorithmPersonalText").textContent=message;
 }
+installSmartDateTimeInputs();
 document.getElementById("saveDeath").addEventListener("click",async()=>{
  const saveButton=document.getElementById("saveDeath");
  const saveStatus=document.getElementById("deathStatus");
  await withSubmitProgress(saveButton,saveStatus,"Recording turning point…",async()=>{
- const date=document.getElementById("deathDate").value;
- const time=document.getElementById("deathTime").value||"12:00";
+ const dateRaw=document.getElementById("deathDate").value;
+ const timeRaw=document.getElementById("deathTime").value;
+ const date=parseDateEntry(dateRaw);
+ const time=timeRaw?parseTimeEntry(timeRaw):"12:00";
  const type=document.getElementById("deathType").value;
  const note=document.getElementById("deathNote").value.trim();
+ const deathPlace=document.getElementById("deathPlace").value.trim();
  const status=document.getElementById("deathStatus");
- if(!date){status.textContent="Please enter the date of your turning point.";return;}
+ if(!dateRaw){status.textContent="Please enter the date of your turning point (DD/MM/YYYY).";return;}
+ if(!date){status.textContent="Date not recognised. Enter the date as DD/MM/YYYY.";revealDateTimeFallback("deathDate");return;}
+ if(!time){status.textContent="Time not recognised. Enter the digits followed by A or P, or use the clock picker.";revealDateTimeFallback("deathTime");return;}
+ if(!deathPlace){status.textContent="Please enter the location where the experience occurred.";return;}
  let birthRecord=null;
  try{birthRecord=JSON.parse(KCData.get("kalaChakraBirthImprint")||"null");}catch(e){}
- if(!panchangaConfig()){status.textContent="Select and save a Panchanga location before calculating the yearly configuration.";return;}
  if(!astronomyReady()){status.textContent="Astronomy Engine is unavailable. Connect and reload before calculating the yearly configuration.";return;}
- const deathZone=(birthRecord&&birthRecord.zone)||panchangaConfig().zone;
- let moment;try{moment=makeBirthDate(date,time,deathZone);}catch(e){status.textContent="The selected time zone is invalid.";return;}
+ let deathLocation;try{deathLocation=await resolvePlaceRecord(deathPlace);}catch(error){status.textContent=`Could not resolve Death Moment location: ${error.message}`;return;}
+ const deathZone=deathLocation.zone;
+ let moment;try{moment=makeBirthDate(date,time,deathZone);}catch(e){status.textContent="The resolved Death Moment timezone is invalid.";return;}
  if(Number.isNaN(moment.getTime())||moment>new Date()){status.textContent="Please enter a valid moment in the past.";return;}
  if(birthRecord&&date<birthRecord.date){status.textContent="The Death Moment must be after the Birth Moment.";return;}
- const saved={date,time,type,note};
+ const saved={date,time,type,note,place:deathPlace,lat:deathLocation.lat,lon:deathLocation.lon,zone:deathZone,locationLabel:deathLocation.label};
  try{KCData.set("kalaChakraDeathMoment",JSON.stringify(saved));}catch(e){}
- let yearInfo;try{yearInfo=yearlyStageAt(moment);}catch(error){status.textContent=error.message;return;}
+ let yearInfo;try{yearInfo=yearlyStageAt(moment,deathLocation);}catch(error){status.textContent=error.message;return;}
  const readable=new Intl.DateTimeFormat(undefined,{dateStyle:"long",timeStyle:"short",timeZone:deathZone}).format(moment);
  const result=document.getElementById("deathResult");
  result.style.display="block";
@@ -2996,7 +3275,7 @@ document.getElementById("saveDeath").addEventListener("click",async()=>{
  const ageLine=calendarAgeAtDeath
   ? `<p><strong>Age at death moment:</strong> ${calendarAgeAtDeath.years} years, ${calendarAgeAtDeath.months} months, ${calendarAgeAtDeath.days} days</p>`
   : `<p><strong>Age at death moment:</strong> Birth Moment not available. Complete your Birth Imprint to calculate this.</p>`;
- document.getElementById("deathResultSummary").innerHTML=`<p><strong>${readable}</strong>${type?` · ${type}`:""}</p>${ageLine}<p>Your previous life is now recorded as the personal reference for the purification algorithm.</p>`;
+ document.getElementById("deathResultSummary").innerHTML=`<p><strong>${readable}</strong>${type?` · ${type}`:""}</p><p><strong>Location:</strong> ${escapeHTML(deathLocation.label)} · ${escapeHTML(deathZone)}</p>${ageLine}<p>Your previous life is now recorded as the personal reference for the purification algorithm.</p>`;
 
  const gallery=document.getElementById("deathWheelGallery");
  gallery.innerHTML="";
@@ -3019,16 +3298,17 @@ document.getElementById("saveDeath").addEventListener("click",async()=>{
  const deathMomentLocal=moment;
  window.lastDeathMoment=deathMomentLocal;
  const zone=deathZone;
+ const deathSolarLocation={lat:deathLocation.lat,lon:deathLocation.lon,zone:deathZone,label:deathLocation.label};
+ const deathSolar=solarDaySnapshot(deathMomentLocal,deathSolarLocation);
  const localParts=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(deathMomentLocal);
  const lp=Object.fromEntries(localParts.map(x=>[x.type,x.value]));
- const minutes=Number(lp.hour)*60+Number(lp.minute);
- const dayStage=((minutes-360+1440)%1440)/120;
+ const dayStage=deathSolar.stage;
  const elong=moonSunElongation(deathMomentLocal);
  const lunarStage=elong/30;
  let ageAtDeath=0;
  if(birthRecord&&birthRecord.date){
   const born=makeBirthDate(birthRecord.date,birthRecord.time||"12:00",birthRecord.zone||deathZone);
-  ageAtDeath=ageAt(born,deathMomentLocal).total;
+  ageAtDeath=ageAt(born,deathMomentLocal,birthRecord.zone||deathZone).total;
  }
  const jupiterStage=((ageAtDeath/12)%1)*12;
  const saturnStage=((ageAtDeath/30)%1)*12;
@@ -3042,7 +3322,8 @@ document.getElementById("saveDeath").addEventListener("click",async()=>{
  document.getElementById("deathCycleConfiguration").innerHTML=
   `<table class="chakra-table"><thead><tr><th>Cycle</th><th>Configuration</th></tr></thead><tbody>${configurationRows.map(([cycle,configuration])=>`<tr><td>${cycle}</td><td><strong>${configuration}</strong></td></tr>`).join("")}</tbody></table>`;
  const deathClock=new Intl.DateTimeFormat("en-IN",{timeZone:zone,hour:"numeric",minute:"2-digit",hour12:true}).format(deathMomentLocal);
- drawWheel("deathDayWheel",dayStage/12,Array.from({length:12},(_,i)=>`State ${i+1}`),deathClock);
+ drawWheel("deathDayWheel",dayStage/12,Array.from({length:12},(_,i)=>`State ${i+1}`),deathClock,deathSolar);
+ const deathDayNote=document.querySelector("#deathDayWheel")?.parentElement?.querySelector(".note");if(deathDayNote)deathDayNote.textContent=`Daily chakra position at the Death Moment · ${solarTimesCaption(deathSolar,deathZone)} · ${deathZone}`;
  drawLunarWheel(deathMomentLocal,"deathLunarWheel");
  drawWheel("deathYearWheel",yearInfo.stage/12,Array.from({length:12},(_,i)=>`Cycle ${i+1}`));
  drawWheel("deathJupiterWheel",jupiterStage/12,Array.from({length:12},(_,i)=>`Cycle ${i+1}`));
@@ -3053,8 +3334,9 @@ document.getElementById("saveDeath").addEventListener("click",async()=>{
 try{
  const saved=JSON.parse(KCData.get("kalaChakraDeathMoment")||"null");
  if(saved){
-  document.getElementById("deathDate").value=saved.date||"";
-  document.getElementById("deathTime").value=saved.time||"";
+  document.getElementById("deathDate").value=displayDateEntry(saved.date||"");
+  document.getElementById("deathTime").value=displayTimeEntry(saved.time||"");
+  document.getElementById("deathPlace").value=saved.place||"";
   document.getElementById("deathType").value=saved.type||"";
   document.getElementById("deathNote").value=saved.note||"";
   document.getElementById("savedDeathExplore").hidden=false;
@@ -3090,12 +3372,12 @@ if(explorePersonalAlgorithm)explorePersonalAlgorithm.addEventListener("click",as
 <script>
 function renderTheoryCycleWheels(){
  const now=new Date();
- const dayLabels=["6–8 AM","8–10 AM","10 AM–12 PM","12–2 PM","2–4 PM","4–6 PM","6 PM peak","6–8 PM","8–10 PM","10 PM–12 AM","12–2 AM","2–4 AM"];
+ const dayLabels=["Sunrise","Day 2","Day 3","Day 4","Day 5","Day 6","Sunset peak","Night 2","Night 3","Night 4","Night 5","Night 6"];
  const yearLabels=Array.from({length:12},(_,i)=>`Cycle ${i+1}`);
  const daySvg=document.getElementById("theoryDayWheel");
  if(daySvg && typeof drawWheel==="function" && typeof cycleData!=="undefined"){
   window.activeCycle="daily";
-  drawWheel("theoryDayWheel",cycleData.daily.progress(),dayLabels);
+  drawWheel("theoryDayWheel",cycleData.daily.progress(),dayLabels,null,null,"day");
  }
  const lunarSvg=document.getElementById("theoryLunarWheel");
  if(lunarSvg && typeof drawLunarWheel==="function"){

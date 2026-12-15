@@ -1,78 +1,62 @@
-# KĀLA CHAKRA v66 — Repair notes
+# KĀLA CHAKRA v103 — Testing
 
-## Corrections in this build
-- Fixed solar-event selection: sunrise searches forward from local midnight; sunset searches forward from local noon. The previous v65 implementation searched forward from midnight for both, so it returned sunrise for both requests and produced an invalid Nishita midpoint.
-- Fixed yearly error classification: a calculation diagnostic containing the word “location” is no longer mislabeled as a missing-location error.
-- Retained strict yearly-model validation; invalid month counts or Adhika classifications remain visible as calculation errors rather than falling back to a fabricated chakra state.
+## 1. Input formats
+- Birth date: type `18/11/1984`; verify it is accepted and stored as the same date.
+- Birth time: type `05:55 PM`; verify it is accepted.
+- Also test 24-hour time such as `17:55`.
+- Death Moment date/time: repeat the same tests.
+- Enter an invalid date such as `31/02/1984`; the form should explain the expected format and offer the calendar picker.
+- Enter an invalid time such as `17:75`; the form should explain the expected format and offer the clock picker.
+- Use the calendar and clock fallback controls; the selected values should return to the text-entry format.
 
-## Regression tests required in browser
-1. At the selected location, verify the Maha Shivaratri night's sunset and following sunrise are on the correct local dates and sunset < Nishita midpoint < sunrise.
-2. Verify the 2014 anchor against the supplied reference: 1 Mar 2014 13:30 IST.
-3. For Death Moment 28 Feb 2014 10:36 IST, verify Jupiter Year 1 begins at that 2014 anchor.
-4. Verify the active yearly model contains 12 chakra states and correctly pairs each Adhika Masa with its following Nija Masa.
-5. Verify the UI reports “calculation unavailable” for an Adhika validation error, not “location required.”
+## 2. Birth Moment
+- Submit a valid Birth Moment and confirm it saves.
+- Confirm the Birth Moment wheels and available configuration details still render.
+- Confirm existing saved records in ISO format populate as `DD/MM/YYYY` and `HH:MM AM/PM`.
 
-Static syntax and archive checks do not prove astronomical runtime correctness.
+## 3. Current Energy Reading
+- With a valid Current Location saved, open Current Energy Reading.
+- Confirm the combined reading renders.
+- If a calculation layer is unavailable, confirm available layers remain visible and an explanation is shown instead of a blank panel.
+
+## 4. KĀLI — Death Moment
+- Enter a past date, time and a valid experience location (for example, Kochi, Kerala, India).
+- Submit with a Current Location saved and verify the Death Moment result and wheels.
+- Repeat after clearing Current Location (if testing in a disposable browser profile). The Death Moment yearly configuration should use the experience location and should not require the Current Location setting.
+- Confirm the saved Death Moment retains its coordinates, timezone and place label.
+
+## 5. Wheel layout
+- Check Year, Jupiter and Saturn wheels at desktop and mobile widths.
+- Confirm outer chakra labels are not clipped on either side.
+- Check needle text and arrowheads remain legible.
+
+## 6. PWA / offline
+- Deploy over HTTPS or serve locally over HTTP.
+- Reload after the service worker activates; confirm the app shell and local images load.
+- Astronomy calculations still require the Astronomy Engine library; test both connected and unavailable-network behavior.
+
+## Scope note
+This package has had static JavaScript syntax and ZIP integrity checks. These do not replace real-browser testing of astronomical calculations, external geocoding/timezone services, mobile pickers, or PWA installation.
 
 
-## v71 performance and theory update
-- Extracted the original Week and KĀLI spiral PNGs byte-for-byte into `images/`.
-- Images now use separate files with `loading="lazy"` and `decoding="async"` so they are not embedded in the initial HTML payload.
-- Added `Mind` to the Ajna / Father row in the Seven Chakras — Twelve Temporal States table.
-- Updated service-worker cache name to `kala-chakra-pwa-v71`.
-- Personal transformation calculations and theory content otherwise remain unchanged from v70.
+## v103 regression notes
+- Fixed combined-wheel needle label rendering: labels now use the measured midpoint coordinates and bounding box calculated for each needle.
+- A successful current-location save is no longer reported as a failed save if a weather panel encounters a display error.
+- KĀLI yearly configuration uses the Death Moment location override.
 
 
-## v72 location-form checks
-1. Confirm Birth Moment and Current Location are separate sections.
-2. Save a current location using a city, state and country (for example, Dubai, United Arab Emirates).
-3. Confirm the status shows the resolved city and IANA time zone; no manual coordinates or time-zone entry should be required.
-4. Confirm changing the current location updates Energy Weather but does not overwrite the stored birth date, time, birthplace or birth time zone.
-5. Test with network access because city geocoding and coordinate-based time-zone lookup use external services.
-6. Confirm offline PWA loading still works after the app shell and images have been cached.
+## v103 date/time entry
+- Date fields accept eight digits in DDMMYYYY order without separators (for example 18111984); separators remain accepted.
+- Time fields accept compact numeric input followed by A or P (for example 555p = 05:55 PM, 5a = 05:00 AM), as well as HH:MM AM/PM and 24-hour HH:MM.
+- Valid entries are formatted on blur. Calendar/clock fallback buttons remain hidden unless validation fails.
 
 
-## v78 regression checks
-- Birth Moment persists before optional yearly Panchanga validation.
-- Day and lunar birth imprint render if yearly anchor validation fails.
-- Jupiter and Saturn read the saved Birth Moment independently of yearly validation.
-- Current Location uses the guarded shared storage adapter.
-- Existing Death Moment storage key and personal compression logic are preserved.
+## v103 picker visibility fix
+- Calendar and clock fallback controls remain hidden while text entry is valid. The hidden state is enforced in CSS and they appear only after date/time validation fails.
 
-## v78 integral regression checks
-- Annual anchor records reuse the exact following New Moon found from the Maha Shivaratri candidate.
-- New-Moon search does not rediscover the conjunction when called from an instant immediately after the boundary.
-- Annual anchor interval is checked for a plausible lunisolar-year duration before month iteration.
-- Month iteration must reach the exact next annual anchor; diagnostics report dates and durations on failure.
-- Twelve/13-month and Adhika Masa validation remains in place.
-- Current Energy Weather still uses the same yearly snapshot/model path.
-- Birth Moment persistence, Current Location persistence, Jupiter/Saturn age progression, KĀLI theory, Death Moment and PWA assets remain unchanged.
 
-## v78 loading-feedback checks
-- Birth Moment submit shows a rotating indicator and disables duplicate submissions while saving/calculating.
-- Birth Moment button returns to its original label after success, validation failure, or calculation error.
-- Death Moment submit shows a rotating indicator and disables duplicate submissions during processing.
-- Death Moment button returns to its original label after success or any early validation/calculation return.
-- Loading UI yields two animation frames before synchronous calculation so the spinner can render.
-- Existing save keys, calculation functions, result rendering and other app flows are unchanged.
-
-## v78 fix
-- Restored the shared withSubmitProgress helper required by both Birth Moment and Death Moment handlers.
-- Confirmed the helper is defined before either submit flow invokes it.
-
-## v78 image and page-loading checks
-- Week page uses optimized low-resolution image asset.
-- Transformation Algorithm uses optimized low-resolution spiral image asset.
-- Explore personal Transformation Algorithm link shows a page-level loading overlay before rendering.
-- Transformation Algorithm tab shows a page-level loading overlay before rendering.
-- Existing Birth/Death Moment submit spinner helper remains present.
-- Original full-resolution PNG assets remain in the package as source-preservation copies.
-
-## v81 targeted regression checks
-1. Open the Transformation Algorithm tab with no Death Moment saved: the general theory and spiral image should appear without a loading overlay.
-2. Save a Death Moment, then return to the general Transformation Algorithm tab: it should still open immediately and should not display or calculate the personal timeline.
-3. Select “Explore personal Transformation Algorithm →”: the loading overlay should appear, the personal starting-point panel should populate, and the compression tables/date ranges should be generated.
-4. Reload the app with a Death Moment already saved: opening the general tab must remain immediate; the Explore action must still load the personal timeline.
-5. Save or update a Birth Moment: it must not automatically trigger personal compression calculations.
-6. Confirm the saved Death Moment remains present in the Death Moment form and that its separate cycle-configuration display is unchanged.
-7. Confirm daily, lunar, yearly, Jupiter, Saturn, Week, Energy Alignment, and the general KĀLI theory content remain unchanged.
+### v103 checks
+- Type a date as `18111984`; confirm it formats live as `18/11/1984`.
+- Type a time as `555p`; confirm it formats as `05:55 PM`. Also test a one-digit hour and an A suffix.
+- Open Jupiter and Saturn after saving a Birth Moment; confirm each redraws its own long-cycle wheel rather than retaining the Yearly wheel.
+- Confirm Jupiter labels show ordinal years and Saturn labels show 2.5-year spans.

@@ -1,4 +1,4 @@
-const CACHE_NAME = "kala-chakra-pwa-v82";
+const CACHE_NAME = "kala-chakra-pwa-v103";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./images/week-cosmic-low.jpg", "./images/kali-spiral-low.jpg"];
 const ASTRONOMY_ENGINE = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js";
 
@@ -7,7 +7,11 @@ self.addEventListener("install", event => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(APP_SHELL);
     try {
-      const response = await fetch(ASTRONOMY_ENGINE, { mode: "cors" });
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      let response;
+      try { response = await fetch(ASTRONOMY_ENGINE, { mode: "cors", signal: controller.signal }); }
+      finally { clearTimeout(timer); }
       if (response.ok) await cache.put(ASTRONOMY_ENGINE, response);
     } catch (error) { /* Optional CDN warm-up; app-shell install continues. */ }
     await self.skipWaiting();
